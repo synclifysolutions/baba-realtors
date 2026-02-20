@@ -2,104 +2,404 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* ── LUXURY LAND DEVELOPMENT DESIGN SYSTEM ── */
+/* All colors in HSL. Playfair Display + Poppins */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Core Brand Palette */
+    --navy:          210 72% 11%;       /* #0B1C2D - Deep Navy Blue */
+    --navy-deep:     214 78% 7%;        /* darker navy for depth */
+    --charcoal:      0 0% 12%;          /* #1F1F1F - Rich Charcoal Grey */
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --gold:          38 48% 57%;        /* #C6A75E - Metallic Gold */
+    --gold-light:    43 65% 69%;        /* #E6C97A - Light Gold */
+    --gold-dark:     35 40% 44%;        /* darker gold for hover */
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --offwhite:      40 33% 96%;        /* #F8F6F2 - Warm Off-White */
+    --offwhite-deep: 38 20% 92%;        /* slightly deeper warm white */
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Shadcn semantic tokens → mapped to brand */
+    --background:    40 33% 96%;
+    --foreground:    210 72% 11%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --card:          0 0% 100%;
+    --card-foreground: 210 72% 11%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --popover:       0 0% 100%;
+    --popover-foreground: 210 72% 11%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --primary:       38 48% 57%;        /* Gold as primary */
+    --primary-foreground: 210 72% 11%;  /* Navy text on gold */
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --secondary:     210 72% 11%;       /* Navy as secondary */
+    --secondary-foreground: 40 33% 96%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --muted:         38 20% 92%;
+    --muted-foreground: 215 20% 45%;
 
-    --radius: 0.5rem;
+    --accent:        43 65% 69%;
+    --accent-foreground: 210 72% 11%;
 
-    --sidebar-background: 0 0% 98%;
+    --destructive:   0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+    --border:        38 20% 85%;
+    --input:         38 20% 85%;
+    --ring:          38 48% 57%;
 
-    --sidebar-primary: 240 5.9% 10%;
+    --radius:        0.375rem;
 
-    --sidebar-primary-foreground: 0 0% 98%;
+    /* Custom design tokens */
+    --gradient-gold: linear-gradient(135deg, hsl(38 48% 57%), hsl(43 65% 69%));
+    --gradient-navy: linear-gradient(135deg, hsl(214 78% 7%), hsl(210 72% 11%));
+    --gradient-hero: linear-gradient(
+      to bottom,
+      hsl(210 72% 11% / 0.7) 0%,
+      hsl(214 78% 7% / 0.85) 100%
+    );
+    --shadow-gold:   0 4px 32px hsl(38 48% 57% / 0.25);
+    --shadow-navy:   0 8px 40px hsl(210 72% 11% / 0.18);
+    --shadow-card:   0 2px 24px hsl(210 72% 11% / 0.08);
 
-    --sidebar-accent: 240 4.8% 95.9%;
+    --font-display:  'Playfair Display', Georgia, serif;
+    --font-body:     'Poppins', system-ui, sans-serif;
 
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* sidebar */
+    --sidebar-background: 210 72% 11%;
+    --sidebar-foreground: 40 33% 96%;
+    --sidebar-primary: 38 48% 57%;
+    --sidebar-primary-foreground: 210 72% 11%;
+    --sidebar-accent: 214 78% 7%;
+    --sidebar-accent-foreground: 40 33% 96%;
+    --sidebar-border: 210 72% 20%;
+    --sidebar-ring: 38 48% 57%;
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-}
-
-@layer base {
   * {
     @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
   }
 
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  /* ── GOLD GRADIENT TEXT ── */
+  .text-gold-gradient {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── GOLD UNDERLINE HOVER ── */
+  .gold-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .gold-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 1.5px;
+    background: var(--gradient-gold);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .gold-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* ── SECTION GOLD DIVIDER ── */
+  .gold-divider {
+    width: 64px;
+    height: 2px;
+    background: var(--gradient-gold);
+    border-radius: 2px;
+  }
+
+  /* ── GLASSMORPHISM CARD ── */
+  .glass-card {
+    background: hsl(0 0% 100% / 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid hsl(38 48% 57% / 0.15);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* ── NAVY GLASS ── */
+  .glass-navy {
+    background: hsl(210 72% 11% / 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsl(38 48% 57% / 0.2);
+  }
+
+  /* ── BLUEPRINT TEXTURE OVERLAY ── */
+  .blueprint-overlay {
+    position: relative;
+    overflow: hidden;
+  }
+  .blueprint-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(hsl(38 48% 57% / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(38 48% 57% / 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+                transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── KEN BURNS ZOOM ── */
+  .ken-burns {
+    animation: kenBurns 18s ease-in-out infinite alternate;
+  }
+
+  /* ── LAYOUT CARD HOVER ── */
+  .layout-card {
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .layout-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px hsl(210 72% 11% / 0.15);
+  }
+  .layout-card:hover .card-image {
+    transform: scale(1.06);
+  }
+
+  .card-image {
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ── STATUS BADGES ── */
+  .badge-open {
+    background: hsl(145 60% 92%);
+    color: hsl(145 60% 25%);
+    border: 1px solid hsl(145 60% 70%);
+  }
+  .badge-limited {
+    background: hsl(38 80% 92%);
+    color: hsl(35 70% 30%);
+    border: 1px solid hsl(38 60% 70%);
+  }
+  .badge-soldout {
+    background: hsl(0 0% 92%);
+    color: hsl(0 0% 35%);
+    border: 1px solid hsl(0 0% 75%);
+  }
+
+  /* ── NAV LINK ── */
+  .nav-link {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    color: hsl(var(--foreground));
+    transition: color 0.3s ease;
+  }
+  .nav-link:hover {
+    color: hsl(var(--gold));
+  }
+
+  /* ── SECTION LABELS ── */
+  .section-label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: hsl(var(--gold));
+  }
+
+  /* ── PREMIUM INPUT ── */
+  .premium-input {
+    background: hsl(0 0% 100%);
+    border: 1.5px solid hsl(var(--border));
+    border-radius: 4px;
+    padding: 0.875rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    width: 100%;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    color: hsl(var(--foreground));
+    outline: none;
+  }
+  .premium-input:focus {
+    border-color: hsl(var(--gold));
+    box-shadow: 0 0 0 3px hsl(38 48% 57% / 0.12);
+  }
+  .premium-input::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-body {
+    font-family: var(--font-body);
+  }
+  .bg-navy {
+    background-color: hsl(var(--navy));
+  }
+  .bg-navy-deep {
+    background-color: hsl(var(--navy-deep));
+  }
+  .bg-offwhite {
+    background-color: hsl(var(--offwhite));
+  }
+  .text-navy {
+    color: hsl(var(--navy));
+  }
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+  .text-gold-light {
+    color: hsl(var(--gold-light));
+  }
+  .text-offwhite {
+    color: hsl(var(--offwhite));
+  }
+  .border-gold {
+    border-color: hsl(var(--gold));
+  }
+  .bg-gold {
+    background: hsl(var(--gold));
+  }
+  .bg-gold-gradient {
+    background: var(--gradient-gold);
+  }
+  .bg-navy-gradient {
+    background: var(--gradient-navy);
+  }
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+  .shadow-navy {
+    box-shadow: var(--shadow-navy);
+  }
+}
+
+/* ── KEYFRAMES ── */
+@keyframes kenBurns {
+  0%   { transform: scale(1)    translate(0,    0);    }
+  100% { transform: scale(1.08) translate(-1%, -0.5%); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateY(0);   }
+  50%       { transform: translateY(8px); }
+}
+
+@keyframes goldPulse {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(38 48% 57% / 0.4); }
+  50%       { box-shadow: 0 0 0 12px hsl(38 48% 57% / 0);  }
+}
+
+@keyframes preloaderFade {
+  0%   { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; pointer-events: none; }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes goldLine {
+  from { width: 0; }
+  to   { width: 80px; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.9s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.animate-fade-in {
+  animation: fadeIn 0.7s ease both;
+}
+.animate-scroll-bounce {
+  animation: scrollBounce 1.8s ease-in-out infinite;
+}
+.animate-gold-pulse {
+  animation: goldPulse 2.5s ease-in-out infinite;
+}
+.animate-slide-in-right {
+  animation: slideInRight 0.4s ease both;
+}
+.animate-gold-line {
+  animation: goldLine 0.8s ease-out both;
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+
+/* Scroll progress bar */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--gradient-gold);
+  z-index: 9999;
+  transition: width 0.1s linear;
+}
+
+/* Mobile nav transition */
+.mobile-nav-enter {
+  animation: slideInRight 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* WhatsApp floating button */
+.whatsapp-btn {
+  animation: goldPulse 3s ease-in-out infinite;
 }
