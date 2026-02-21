@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Linkedin, Youtube } from "lucide-react";
+import { Phone, Mail, Clock, Facebook, Instagram, Linkedin, Youtube, MapPin } from "lucide-react";
+import babaLogo from "../assets/babalogo.png"; // adjust path if needed
 
 const layoutLinks = [
   { label: "Sunrise Enclave",  href: "/layouts/sunrise-enclave" },
@@ -24,7 +25,7 @@ const socialLinks = [
 export default function Footer() {
   return (
     <footer className="bg-navy-deep border-t-2 border-gold/30 relative overflow-hidden">
-      {/* subtle blueprint grid */}
+      
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
@@ -33,23 +34,24 @@ export default function Footer() {
           backgroundSize: "40px 40px",
         }}
       />
+
       <div className="container mx-auto px-6 py-16 relative">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
 
           {/* Brand */}
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-2 mb-5">
-              <div className="w-8 h-8 bg-gold-gradient rounded-sm flex items-center justify-center">
-                <MapPin className="w-4 h-4 text-navy" strokeWidth={2.5} />
-              </div>
-              <div>
-                <span className="font-display font-semibold text-offwhite text-lg leading-none block">LandMark</span>
-                <span className="text-gold text-[10px] font-body tracking-[0.2em] uppercase block leading-none">Estates</span>
-              </div>
+            <div className="mb-5">
+              <img
+                src={babaLogo}
+                alt="Baba Realtors Logo"
+                className="h-16 w-auto object-contain"
+              />
             </div>
+
             <p className="text-offwhite/60 text-sm font-body leading-relaxed mb-6">
               Trusted land developers delivering DTCP & RERA approved gated community plots across prime growth corridors since 2005.
             </p>
+
             <div className="flex items-center gap-3">
               {socialLinks.map(({ icon: Icon, href, label }) => (
                 <a
@@ -114,13 +116,13 @@ export default function Footer() {
               <li className="flex gap-3 items-start">
                 <MapPin className="w-4 h-4 text-gold mt-0.5 flex-shrink-0" />
                 <span className="text-offwhite/60 text-sm font-body leading-relaxed">
-                  42, Third Floor, Anna Salai<br />Chennai – 600 002
+                  46/70 North, N Park St, Venkatapuram, Ambattur,<br />Chennai, Tamil Nadu 600053 
                 </span>
               </li>
               <li className="flex gap-3 items-center">
                 <Phone className="w-4 h-4 text-gold flex-shrink-0" />
                 <a href="tel:+919876543210" className="text-offwhite/60 hover:text-gold text-sm font-body transition-colors">
-                  +91 98765 43210
+                  +91 9171085999
                 </a>
               </li>
               <li className="flex gap-3 items-center">
@@ -137,6 +139,7 @@ export default function Footer() {
               </li>
             </ul>
           </div>
+
         </div>
 
         {/* Bottom */}

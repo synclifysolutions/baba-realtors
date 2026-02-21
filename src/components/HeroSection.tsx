@@ -1,92 +1,187 @@
 import { Link } from "react-router-dom";
 import { ChevronDown } from "lucide-react";
+import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { useInView } from "react-intersection-observer";
 import heroAerial from "@/assets/hero-aerial.jpg";
 
+/* ---------------- ANIMATION VARIANTS ---------------- */
+
+const container = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.05,
+    },
+  },
+};
+
+const letter = {
+  hidden: {
+    y: 80,
+    opacity: 0,
+  },
+  show: {
+    y: 0,
+    opacity: 1,
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+};
+
+/* ---------------- COMPONENT ---------------- */
+
 export default function HeroSection() {
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [animationKey, setAnimationKey] = useState(0);
+
+  const { ref, inView } = useInView({
+    threshold: 0.6,
+    triggerOnce: false,
+  });
+
+  // Run animation on first load
+  useEffect(() => {
+    setAnimationKey((prev) => prev + 1);
+  }, []);
+
+  // Run animation every time section enters view
+  useEffect(() => {
+    if (inView) {
+      setAnimationKey((prev) => prev + 1);
+    }
+  }, [inView]);
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background image with Ken Burns */}
-      <div className="absolute inset-0">
+    <section
+      ref={ref}
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      onMouseMove={(e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 20;
+        const y = (e.clientY / window.innerHeight - 0.5) * 20;
+        setPos({ x, y });
+      }}
+    >
+      {/* Background */}
+      <motion.div
+        initial={{ scale: 1.2 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 8, ease: "easeOut" }}
+        style={{ x: pos.x, y: pos.y }}
+        className="absolute inset-0"
+      >
         <img
           src={heroAerial}
-          alt="Aerial view of premium gated community plot layout"
-          className="w-full h-full object-cover ken-burns"
+          alt="Baba Realtors premium gated community layout"
+          className="w-full h-full object-cover"
         />
-        {/* Dark navy gradient overlay */}
         <div className="absolute inset-0 bg-hero-overlay" />
-        {/* Blueprint grid subtle overlay */}
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage:
-              "linear-gradient(hsl(var(--gold)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--gold)) 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
-        />
-      </div>
+      </motion.div>
 
-      {/* Gold top accent line */}
-      <div className="absolute top-0 inset-x-0 h-0.5 bg-gold-gradient" />
+      {/* Gold Top Line */}
+      <motion.div
+        initial={{ scaleX: 0 }}
+        animate={{ scaleX: inView ? 1 : 0 }}
+        transition={{ duration: 1.5 }}
+        className="absolute top-0 left-0 right-0 h-0.5 bg-gold-gradient origin-left"
+      />
 
       {/* Content */}
       <div className="relative z-10 container mx-auto px-6 text-center">
+
         {/* Label */}
-        <p className="section-label mb-6 animate-fade-in-up delay-100">
-          DTCP · RERA Approved · 100% Clear Titles
-        </p>
+        <motion.p
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: inView ? 1 : 0, y: inView ? 0 : 30 }}
+          transition={{ duration: 0.8 }}
+          className="section-label mb-6"
+        >
+          BABA REALTORS · DTCP Approved · Trusted Since 2006
+        </motion.p>
 
-        {/* Gold accent line */}
-        <div className="mx-auto mb-6 h-0.5 bg-gold-gradient animate-gold-line" />
+        {/* Main Heading */}
+        <motion.h1
+          key={animationKey}
+          variants={container}
+          initial="hidden"
+          animate={inView ? "show" : "hidden"}
+          className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-offwhite leading-tight tracking-wide max-w-4xl mx-auto"
+        >
+          {/* BABA REALTORS */}
+          {"BABA REALTORS".split("").map((char, index) => (
+            <motion.span key={index} variants={letter} className="inline-block">
+              {char === " " ? "\u00A0" : char}
+            </motion.span>
+          ))}
 
-        {/* Main Headline */}
-        <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-semibold text-offwhite leading-tight tracking-wide animate-fade-in-up delay-200 max-w-4xl mx-auto">
-          Invest in Land.
           <br />
-          <em className="text-gold-gradient not-italic">Invest in Legacy.</em>
-        </h1>
 
-        <p className="font-body text-offwhite/75 text-base sm:text-lg md:text-xl mt-6 max-w-2xl mx-auto animate-fade-in-up delay-300 leading-relaxed">
-          Premium DTCP-Approved Gated Community Plots in Prime Growth Corridors. 
-          Own a piece of land that grows with every passing year.
-        </p>
+          {/* Building Tomorrow’s */}
+          <span className="block text-gold-gradient mt-2">
+            {"Building Tomorrow’s".split("").map((char, index) => (
+              <motion.span key={index} variants={letter} className="inline-block">
+                {char === " " ? "\u00A0" : char}
+              </motion.span>
+            ))}
+          </span>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 animate-fade-in-up delay-400">
+          {/* Landmarks */}
+          <span className="block text-gold-gradient">
+            {"Landmarks.".split("").map((char, index) => (
+              <motion.span key={index} variants={letter} className="inline-block">
+                {char === " " ? "\u00A0" : char}
+              </motion.span>
+            ))}
+          </span>
+        </motion.h1>
+
+        {/* Sub Text */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: inView ? 1 : 0 }}
+          transition={{ delay: 0.8, duration: 1 }}
+          className="font-body text-offwhite/75 text-base sm:text-lg md:text-xl mt-6 max-w-2xl mx-auto leading-relaxed"
+        >
+          Discover premium gated community plots in fast-growing locations.
+          Invest with confidence and secure your future.
+        </motion.p>
+
+        {/* Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: inView ? 1 : 0, y: inView ? 0 : 40 }}
+          transition={{ delay: 1, duration: 1 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10"
+        >
           <Link
             to="/layouts"
-            className="font-body font-semibold text-sm tracking-wide bg-gold-gradient text-navy px-8 py-4 rounded shadow-gold hover:opacity-90 hover:scale-[1.02] transition-all duration-300 w-full sm:w-auto text-center"
+            className="font-body font-semibold text-sm tracking-wide bg-gold-gradient text-navy px-8 py-4 rounded shadow-gold hover:scale-[1.05] transition-all duration-300 w-full sm:w-auto text-center"
           >
             View Available Plots
           </Link>
+
           <a
             href="#brochure"
             className="font-body font-semibold text-sm tracking-wide border border-gold/60 text-gold px-8 py-4 rounded hover:bg-gold/10 hover:border-gold transition-all duration-300 w-full sm:w-auto text-center"
           >
             Download Brochure
           </a>
-        </div>
-
-        {/* Stats row */}
-        <div className="mt-16 flex flex-wrap items-center justify-center gap-8 animate-fade-in-up delay-600">
-          {[
-            { num: "18+", label: "Years of Trust" },
-            { num: "5000+", label: "Happy Investors" },
-            { num: "50+", label: "Layouts Delivered" },
-            { num: "100%", label: "Clear Titles" },
-          ].map(({ num, label }) => (
-            <div key={label} className="text-center">
-              <div className="font-display text-2xl sm:text-3xl font-bold text-gold">{num}</div>
-              <div className="font-body text-offwhite/60 text-xs mt-1 tracking-wide uppercase">{label}</div>
-            </div>
-          ))}
-        </div>
+        </motion.div>
       </div>
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-scroll-bounce">
-        <span className="font-body text-offwhite/50 text-xs tracking-widest uppercase">Scroll</span>
+      {/* Scroll Indicator */}
+      <motion.div
+        animate={{ y: [0, 12, 0] }}
+        transition={{ duration: 2, repeat: Infinity }}
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+      >
+        <span className="font-body text-offwhite/50 text-xs tracking-widest uppercase">
+          Scroll
+        </span>
         <ChevronDown className="w-5 h-5 text-gold" />
-      </div>
+      </motion.div>
     </section>
   );
 }

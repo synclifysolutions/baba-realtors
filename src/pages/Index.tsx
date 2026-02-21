@@ -1,5 +1,5 @@
 import HeroSection from "@/components/HeroSection";
-import WhyInvestSection from "@/components/WhyInvestSection";
+import StatsSection from "@/components//StatsSection";
 import FeaturedLayouts from "@/components/FeaturedLayouts";
 import InvestmentBenefitsSection from "@/components/InvestmentBenefitsSection";
 import TrustSection from "@/components/TrustSection";
@@ -9,13 +9,14 @@ const Index = () => {
   return (
     <main>
       <h1 className="sr-only">
-        LandMark Estates — DTCP Approved Gated Community Plots in Prime Growth Corridors
+        BABA REALTORS — DTCP Approved Gated Community Plots in Prime Growth Corridors
       </h1>
+
       <HeroSection />
-      <WhyInvestSection />
-      <FeaturedLayouts />
-      <InvestmentBenefitsSection />
+      <StatsSection />
+    
       <TrustSection />
+      <FeaturedLayouts />
       <CTABanner />
     </main>
   );

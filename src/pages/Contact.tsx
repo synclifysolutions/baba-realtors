@@ -47,13 +47,13 @@ export default function Contact() {
                       {
                         icon: MapPin,
                         label: "Office Address",
-                        content: "42, Third Floor, Anna Salai\nChennai – 600 002, Tamil Nadu",
+                        content: "46/70 North, N Park St, Venkatapuram, Ambattur,\nChennai, Tamil Nadu 600053 ",
                       },
                       {
                         icon: Phone,
                         label: "Phone",
-                        content: "+91 98765 43210\n+91 98765 43211",
-                        href: "tel:+919876543210",
+                        content: "+91 91710 859990",
+                        href: "tel:+91 91710 85999",
                       },
                       {
                         icon: Mail,

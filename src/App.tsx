@@ -14,6 +14,7 @@ import Preloader from "./components/Preloader";
 import ScrollToTop from "./components/ScrollToTop";
 import FloatingActions from "./components/FloatingActions";
 import ScrollProgress from "./components/ScrollProgress";
+import About from "./pages/About";
 
 const queryClient = new QueryClient();
 
@@ -32,6 +33,7 @@ const App = () => (
           <Route path="/layouts/:id"      element={<LayoutDetail />} />
           <Route path="/contact"          element={<Contact />} />
           <Route path="*"                 element={<NotFound />} />
+          <Route path="/about" element={<About />} />
         </Routes>
         <Footer />
         <FloatingActions />
