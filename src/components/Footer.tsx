@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
 import { Phone, Mail, Clock, Facebook, Instagram, Linkedin, Youtube, MapPin } from "lucide-react";
-import babaLogo from "../assets/babalogo.png"; // adjust path if needed
+import babaLogo from "../assets/babalogo.png";
 
 const layoutLinks = [
-  { label: "Sunrise Enclave",  href: "/layouts/sunrise-enclave" },
-  { label: "Heritage Gardens", href: "/layouts/heritage-gardens" },
-  { label: "Meridian Valley",  href: "/layouts/meridian-valley" },
+  { label: "Kaanchi Kaviya Garden", href: "/layouts/kaanchi-kaviya-garden" },
+  { label: "Kaanchi Model City", href: "/layouts/kaanchi-model-city" },
+  { label: "Vettri Green Field", href: "/layouts/Vettri-Green-Field" },
+  { label: "Kaanchi Subam Nagar", href: "/layouts/kaanchi-subam-nagar" },
+  { label: "Guru Thadshinamurthy Nagar", href: "/layouts/thadshinamurthynagar" },
 ];
 
 const quickLinks = [
@@ -39,20 +41,24 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
 
           {/* Brand */}
-          <div className="lg:col-span-1">
-            <div className="mb-5">
-              <img
-                src={babaLogo}
-                alt="Baba Realtors Logo"
-                className="h-16 w-auto object-contain"
-              />
+          <div className="lg:col-span-1 text-center">
+
+            {/* White Logo Box Centered */}
+            <div className="mb-6 flex justify-center">
+              <div className="bg-white rounded-md px-5 py-4 shadow-md inline-flex items-center justify-center">
+                <img
+                  src={babaLogo}
+                  alt="Baba Realtors Logo"
+                  className="h-24 w-auto object-contain"
+                />
+              </div>
             </div>
 
-            <p className="text-offwhite/60 text-sm font-body leading-relaxed mb-6">
+            <p className="text-offwhite/60 text-sm font-body leading-relaxed mb-6 max-w-xs mx-auto">
               Trusted land developers delivering DTCP & RERA approved gated community plots across prime growth corridors since 2005.
             </p>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center justify-center gap-3">
               {socialLinks.map(({ icon: Icon, href, label }) => (
                 <a
                   key={label}
@@ -64,6 +70,7 @@ export default function Footer() {
                 </a>
               ))}
             </div>
+
           </div>
 
           {/* Quick Links */}
@@ -120,17 +127,23 @@ export default function Footer() {
                 </span>
               </li>
               <li className="flex gap-3 items-center">
-                <Phone className="w-4 h-4 text-gold flex-shrink-0" />
-                <a href="tel:+919876543210" className="text-offwhite/60 hover:text-gold text-sm font-body transition-colors">
-                  +91 9171085999
-                </a>
-              </li>
+  <Phone className="w-4 h-4 text-gold flex-shrink-0" />
+  <a
+    href="tel:+919171085999"
+    className="text-offwhite/60 hover:text-gold text-sm font-body transition-colors"
+  >
+    +91 9171085999
+  </a>
+</li>
               <li className="flex gap-3 items-center">
-                <Mail className="w-4 h-4 text-gold flex-shrink-0" />
-                <a href="mailto:info@landmarkestates.in" className="text-offwhite/60 hover:text-gold text-sm font-body transition-colors">
-                  info@landmarkestates.in
-                </a>
-              </li>
+  <Mail className="w-4 h-4 text-gold flex-shrink-0" />
+  <a
+    href="mailto:babarealtors14@gmail.com"
+    className="text-offwhite/60 hover:text-gold text-sm font-body transition-colors"
+  >
+    babarealtors14@gmail.com
+  </a>
+</li>
               <li className="flex gap-3 items-start">
                 <Clock className="w-4 h-4 text-gold mt-0.5 flex-shrink-0" />
                 <span className="text-offwhite/60 text-sm font-body leading-relaxed">

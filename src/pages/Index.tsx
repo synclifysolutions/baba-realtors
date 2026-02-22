@@ -16,7 +16,7 @@ const Index = () => {
       <StatsSection />
     
       <TrustSection />
-      <FeaturedLayouts />
+      <FeaturedLayouts/>
       <CTABanner />
     </main>
   );

@@ -19,7 +19,7 @@ export default function FloatingActions() {
 
       {/* Call */}
       <a
-        href="tel:+919876543210"
+        href="tel:+91"
         aria-label="Call us"
         className="animate-gold-pulse w-13 h-13 rounded-full flex items-center justify-center bg-gold-gradient text-navy shadow-gold hover:scale-110 transition-transform duration-300"
         style={{ width: "52px", height: "52px" }}
