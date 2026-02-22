@@ -1,7 +1,8 @@
 import { useParams, Link } from "react-router-dom";
 import {
   MapPin, Download, Phone, Calendar, CheckCircle2,
-  Zap, Droplets, Shield, TreePine, Lightbulb, Car
+  Zap, Droplets, Shield, TreePine, Lightbulb, Car,
+  ArrowLeft, QrCode, MessageCircle // Added for the new layout
 } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 import layout1 from "@/assets/layout-1.jpg";
@@ -41,11 +42,11 @@ const layoutData: Record<string, LayoutInfo> = {
       "Ponneri Rly. Station (5 km)",
     ],
     amenities: [
-      { icon: Car,       label: "40ft BT Roads" },
-      { icon: Zap,       label: "EB Line Provision" },
-      { icon: Droplets,  label: "Water Facility" },
-      { icon: Shield,    label: "Compound Wall" },
-      { icon: TreePine,  label: "Central Park" },
+      { icon: Car,      label: "40ft BT Roads" },
+      { icon: Zap,      label: "EB Line Provision" },
+      { icon: Droplets, label: "Water Facility" },
+      { icon: Shield,   label: "Compound Wall" },
+      { icon: TreePine, label: "Central Park" },
       { icon: Lightbulb, label: "Street Lights" },
     ],
   },
@@ -66,11 +67,11 @@ const layoutData: Record<string, LayoutInfo> = {
       "Vandalur Zoo (6 km)",
     ],
     amenities: [
-      { icon: Car,       label: "40ft / 30ft Roads" },
-      { icon: Zap,       label: "EB Connection" },
-      { icon: Droplets,  label: "Bore Well" },
-      { icon: Shield,    label: "Gated Entry" },
-      { icon: TreePine,  label: "Landscaped Park" },
+      { icon: Car,      label: "40ft / 30ft Roads" },
+      { icon: Zap,      label: "EB Connection" },
+      { icon: Droplets, label: "Bore Well" },
+      { icon: Shield,   label: "Gated Entry" },
+      { icon: TreePine, label: "Landscaped Park" },
       { icon: Lightbulb, label: "Solar Street Lights" },
     ],
   },
@@ -91,20 +92,22 @@ const layoutData: Record<string, LayoutInfo> = {
       "IT Corridor (9 km)",
     ],
     amenities: [
-      { icon: Car,       label: "60ft / 40ft Roads" },
-      { icon: Zap,       label: "Underground EB" },
-      { icon: Droplets,  label: "Municipal Water" },
-      { icon: Shield,    label: "24/7 Security" },
-      { icon: TreePine,  label: "Jogging Track & Park" },
+      { icon: Car,      label: "60ft / 40ft Roads" },
+      { icon: Zap,      label: "Underground EB" },
+      { icon: Droplets, label: "Municipal Water" },
+      { icon: Shield,   label: "24/7 Security" },
+      { icon: TreePine, label: "Jogging Track & Park" },
       { icon: Lightbulb, label: "LED Street Lights" },
     ],
   },
 };
 
+// Updated badge colors to match the "Green/Completed" look from screenshot if needed,
+// but kept your variable names.
 const statusClass = {
-  open:    "badge-open",
-  limited: "badge-limited",
-  soldout: "badge-soldout",
+  open:    "bg-green-500 text-white",
+  limited: "bg-orange-500 text-white",
+  soldout: "bg-red-500 text-white",
 };
 
 export default function LayoutDetail() {
@@ -112,196 +115,124 @@ export default function LayoutDetail() {
   const layout  = layoutData[id ?? ""] ?? layoutData["sunrise-enclave"];
 
   return (
-    <main className="pt-24 bg-offwhite min-h-screen">
-      {/* Hero banner */}
-      <section className="relative h-[50vh] min-h-[340px] overflow-hidden">
-        <img
-          src={layout.image}
-          alt={`${layout.name} aerial master plan`}
-          className="w-full h-full object-cover ken-burns"
-        />
-        <div className="absolute inset-0 bg-hero-overlay" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
-          <span className={`text-xs font-body font-semibold px-3 py-1 rounded-full mb-4 ${statusClass[layout.status]}`}>
-            {layout.statusLabel}
-          </span>
-          <h1 className="font-display text-3xl sm:text-5xl font-semibold text-offwhite mb-3">
-            {layout.name}
-          </h1>
-          <p className="flex items-center gap-2 text-offwhite/70 font-body text-sm">
-            <MapPin className="w-4 h-4 text-gold" />
-            {layout.location}
-          </p>
-          <div className="mt-4 inline-block bg-gold-gradient text-navy text-xs font-body font-semibold px-4 py-1.5 rounded-full">
-            {layout.approval}
-          </div>
-        </div>
-      </section>
+    <main className="pt-24 pb-16 bg-offwhite min-h-screen px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto max-w-7xl">
+        
+        {/* Back Navigation */}
+        <Link to="/" className="inline-flex items-center gap-2 text-navy/60 hover:text-navy font-body font-medium mb-6 transition-colors">
+          <ArrowLeft className="w-4 h-4" /> Back to Projects
+        </Link>
 
-      {/* Sticky top bar */}
-      <div className="sticky top-[73px] z-30 bg-navy/95 backdrop-blur-md border-b border-gold/10">
-        <div className="container mx-auto px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-6">
-            <div>
-              <div className="text-offwhite/50 text-xs font-body">Total Plots</div>
-              <div className="font-display font-semibold text-offwhite">{layout.totalPlots}</div>
-            </div>
-            <div>
-              <div className="text-offwhite/50 text-xs font-body">Price Range</div>
-              <div className="font-display font-semibold text-gold">{layout.priceRange}</div>
-            </div>
-          </div>
-          <div className="flex items-center gap-3">
-            <Link
-              to="/contact"
-              className="flex items-center gap-2 font-body font-semibold text-sm bg-gold-gradient text-navy px-5 py-2.5 rounded hover:opacity-90 transition-all"
-            >
-              <Calendar className="w-4 h-4" /> Schedule Site Visit
-            </Link>
-            <Link
-              to="/contact"
-              className="font-body font-semibold text-sm border border-gold/40 text-gold px-5 py-2.5 rounded hover:bg-gold/10 transition-all"
-            >
-              Enquiry Now
-            </Link>
-          </div>
-        </div>
-      </div>
+        {/* Main Clean Card Layout */}
+        <div className="bg-white rounded-3xl p-6 lg:p-8 shadow-sm border border-gold/10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
 
-      {/* Body */}
-      <div className="container mx-auto px-6 py-16">
-        <div className="grid lg:grid-cols-3 gap-12">
-          {/* Left */}
-          <div className="lg:col-span-2 flex flex-col gap-12">
-
-            {/* Plot Sizes */}
-            <ScrollReveal>
-              <div>
-                <p className="section-label mb-3">Available Plot Sizes</p>
-                <div className="gold-divider mb-6" />
-                <div className="flex flex-wrap gap-3">
-                  {layout.plotSizes.map((size) => (
-                    <div
-                      key={size}
-                      className="border border-gold/30 rounded-lg px-5 py-3 text-center hover:border-gold hover:shadow-gold transition-all duration-300 glass-card"
-                    >
-                      <div className="font-display font-semibold text-navy text-lg">{size}</div>
-                      <div className="font-body text-xs text-muted-foreground mt-0.5">Plot Size</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </ScrollReveal>
-
-            {/* Amenities */}
-            <ScrollReveal>
-              <div>
-                <p className="section-label mb-3">Amenities & Infrastructure</p>
-                <div className="gold-divider mb-6" />
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                  {layout.amenities.map(({ icon: Icon, label }) => (
-                    <div
-                      key={label}
-                      className="flex items-center gap-3 glass-card rounded-xl p-4 border border-gold/10 hover:border-gold/30 transition-all duration-300"
-                    >
-                      <div className="w-9 h-9 rounded-lg bg-navy flex items-center justify-center flex-shrink-0">
-                        <Icon className="w-4 h-4 text-gold" />
-                      </div>
-                      <span className="font-body text-sm font-medium text-navy">{label}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </ScrollReveal>
-
-            {/* Nearby Landmarks */}
-            <ScrollReveal>
-              <div>
-                <p className="section-label mb-3">Nearby Landmarks</p>
-                <div className="gold-divider mb-6" />
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {layout.nearbyLandmarks.map((lm) => (
-                    <li key={lm} className="flex items-center gap-3 font-body text-sm text-muted-foreground">
-                      <CheckCircle2 className="w-4 h-4 text-gold flex-shrink-0" />
-                      {lm}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </ScrollReveal>
-
-            {/* Map placeholder */}
-            <ScrollReveal>
-              <div>
-                <p className="section-label mb-3">Location Map</p>
-                <div className="gold-divider mb-6" />
-                <div className="rounded-xl overflow-hidden border border-gold/20 h-64 bg-navy/5 flex items-center justify-center">
-                  <div className="text-center p-8">
-                    <MapPin className="w-10 h-10 text-gold mx-auto mb-3" />
-                    <p className="font-display text-navy font-semibold">{layout.location}</p>
-                    <p className="text-xs mt-2 font-body text-muted-foreground">Interactive map available on request</p>
-                    <a
-                      href={`https://maps.google.com/?q=${encodeURIComponent(layout.location)}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 inline-block font-body text-sm bg-gold-gradient text-navy px-5 py-2 rounded font-semibold hover:opacity-90 transition-all"
-                    >
-                      Open in Google Maps
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </ScrollReveal>
-          </div>
-
-          {/* Right: Sidebar */}
-          <div className="lg:col-span-1">
-            <div className="sticky top-[140px]">
+            {/* LEFT COLUMN: Visuals & Status */}
+            <div className="flex flex-col gap-6">
               <ScrollReveal>
-                <div className="glass-card rounded-2xl p-7 border border-gold/20">
-                  <h2 className="font-display text-xl font-semibold text-navy mb-2">
-                    Interested in this Layout?
-                  </h2>
-                  <p className="font-body text-sm text-muted-foreground mb-6">
-                    Our land investment experts will walk you through every detail.
-                  </p>
-
-                  <div className="flex flex-col gap-3">
-                    <Link
-                      to="/contact"
-                      className="flex items-center justify-center gap-2 font-body font-semibold text-sm bg-gold-gradient text-navy py-3.5 rounded hover:opacity-90 transition-all"
-                    >
-                      <Phone className="w-4 h-4" /> Enquire Now
-                    </Link>
-                    <Link
-                      to="/contact"
-                      className="flex items-center justify-center gap-2 font-body font-semibold text-sm bg-navy text-offwhite py-3.5 rounded hover:bg-gold-gradient hover:text-navy transition-all duration-300"
-                    >
-                      <Calendar className="w-4 h-4" /> Schedule Site Visit
-                    </Link>
-                    <a
-                      href="#"
-                      className="flex items-center justify-center gap-2 font-body font-medium text-sm border border-gold/30 text-gold py-3.5 rounded hover:bg-gold/10 hover:border-gold transition-all"
-                    >
-                      <Download className="w-4 h-4" /> Download Brochure
-                    </a>
-                  </div>
-
-                  <div className="mt-6 pt-5 border-t border-border flex flex-col gap-3">
-                    {[
-                      { label: "Price Range",  value: layout.priceRange },
-                      { label: "Total Plots",  value: layout.totalPlots.toString() },
-                      { label: "Approval",     value: layout.approval },
-                      { label: "Status",       value: layout.statusLabel },
-                    ].map(({ label, value }) => (
-                      <div key={label} className="flex justify-between text-sm">
-                        <span className="font-body text-muted-foreground">{label}</span>
-                        <span className="font-body font-medium text-navy">{value}</span>
-                      </div>
-                    ))}
+                <div className="relative rounded-2xl overflow-hidden aspect-[4/3] group shadow-inner">
+                  {/* Status Badge - Top Left */}
+                  <span className={`absolute top-6 left-6 z-10 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm ${statusClass[layout.status]}`}>
+                    {layout.statusLabel}
+                  </span>
+                  
+                  {/* Image */}
+                  <img
+                    src={layout.image}
+                    alt={layout.name}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  
+                  {/* Site View Label - Bottom Left */}
+                  <div className="absolute bottom-6 left-6 bg-navy/80 backdrop-blur-sm text-offwhite px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wide flex items-center gap-2">
+                    <MapPin className="w-3 h-3 text-gold" /> Site View
                   </div>
                 </div>
               </ScrollReveal>
+
+              {/* Project Logo Area (Placeholder for structure match) */}
+              <div className="hidden lg:flex items-center justify-center p-8 bg-offwhite/50 rounded-2xl border border-dashed border-gold/20">
+                <div className="text-center">
+                   <h3 className="font-display text-xl text-navy font-bold">{layout.name}</h3>
+                   <p className="text-xs text-navy/50 font-body mt-1">Master Plan & Layout View</p>
+                </div>
+              </div>
+            </div>
+
+            {/* RIGHT COLUMN: Details & Actions */}
+            <div className="flex flex-col justify-between">
+              <div>
+                {/* Header Section */}
+                <div className="flex justify-between items-start mb-8">
+                  <div>
+                    <h1 className="font-display text-3xl sm:text-4xl font-bold text-navy mb-3">
+                      {layout.name}
+                    </h1>
+                    <p className="flex items-center gap-2 text-navy/70 font-body text-sm">
+                      <MapPin className="w-4 h-4 text-gold flex-shrink-0" />
+                      {layout.location}
+                    </p>
+                  </div>
+                  
+                  {/* QR Code Section */}
+                  <div className="hidden sm:flex flex-col items-center gap-2">
+                    <div className="w-20 h-20 bg-white border border-gold/20 rounded-xl flex items-center justify-center shadow-sm">
+                      <QrCode className="w-10 h-10 text-navy" />
+                    </div>
+                    <span className="text-[10px] text-gold font-bold uppercase tracking-wider">Scan to Visit</span>
+                  </div>
+                </div>
+
+                {/* Info Pills Grid (Amenities & Stats) */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                   {/* Approval Badge */}
+                   <div className="flex items-center gap-3 p-4 rounded-xl bg-offwhite border border-gold/10">
+                      <CheckCircle2 className="w-5 h-5 text-green-600" />
+                      <span className="font-body text-sm font-semibold text-navy">{layout.approval}</span>
+                   </div>
+                   
+                   {/* Price Badge */}
+                   <div className="flex items-center gap-3 p-4 rounded-xl bg-offwhite border border-gold/10">
+                      <Download className="w-5 h-5 text-gold" /> {/* Using Download icon as generic money placeholder or change to IndianRupee if avail */}
+                      <span className="font-body text-sm font-semibold text-navy">{layout.priceRange}</span>
+                   </div>
+
+                   {/* Dynamic Amenities */}
+                   {layout.amenities.map(({ icon: Icon, label }) => (
+                    <div key={label} className="flex items-center gap-3 p-4 rounded-xl bg-offwhite border border-gold/10 hover:border-gold/30 transition-colors">
+                      <Icon className="w-5 h-5 text-gold" />
+                      <span className="font-body text-sm font-medium text-navy/80">{label}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Bottom Actions */}
+              <div className="space-y-6 pt-6 border-t border-gold/10">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <a
+                    href="https://wa.me/919443729991" 
+                    target="_blank" 
+                    rel="noreferrer"
+                    className="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white py-4 rounded-xl font-body font-bold text-sm shadow-sm transition-all hover:-translate-y-0.5"
+                  >
+                    <MessageCircle className="w-5 h-5" /> WhatsApp
+                  </a>
+                  <a
+                    href="tel:+919443729991"
+                    className="flex items-center justify-center gap-2 border border-navy/10 text-navy hover:bg-navy hover:text-white py-4 rounded-xl font-body font-bold text-sm transition-all duration-300"
+                  >
+                    <Phone className="w-5 h-5" /> Call Now
+                  </a>
+                </div>
+                
+                {/* Additional Links */}
+                <div className="flex items-center justify-center gap-6 text-xs font-body font-medium text-navy/50">
+                  <span className="flex items-center gap-1.5"><Shield className="w-3 h-3" /> 100% Clear Documents</span>
+                  <span className="flex items-center gap-1.5"><Car className="w-3 h-3" /> Site Visit Available</span>
+                </div>
+              </div>
+
             </div>
           </div>
         </div>
