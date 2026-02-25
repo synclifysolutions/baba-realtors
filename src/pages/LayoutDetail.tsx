@@ -1,13 +1,47 @@
 import { useParams, Link } from "react-router-dom";
+import { useState } from "react";
 import {
-  MapPin, Download, Phone, Calendar, CheckCircle2,
-  Zap, Droplets, Shield, TreePine, Lightbulb, Car,
-  ArrowLeft, QrCode, MessageCircle // Added for the new layout
+  MapPin,
+  Phone,
+  Zap,
+  Droplets,
+  Shield,
+  TreePine,
+  Lightbulb,
+  Car,
+  ArrowLeft,
+  MessageCircle,
+  Building2,
+  Bus,
+  GraduationCap,
+  Factory,
+  Home,
+  Map,
+  FileCheck,
+  Landmark,
+  Hospital,
+  Plane,
+  CreditCard,
+  ChevronLeft,
+  ChevronRight,
+  X,
 } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
-import layout1 from "@/assets/layout-1.jpg";
-import layout2 from "@/assets/layout-2.jpg";
-import layout3 from "@/assets/layout-3.jpg";
+import kaanchiLogo from "@/assets/kaanchi-logo.png";
+import kaanchiModelCity from "@/assets/kaanchi-model-city.png";
+import greenfield from "@/assets/green-field-logo.png";
+import kaanchisubamnagar from "@/assets/kaanchi-suban-nagar.png";
+import thadshinamurthy from "@/assets/Thadshinamurthy.png";
+
+import govindhavadiLayout from "@/assets/govindhavadi-layout.png";
+import kaanchiKaviyaLayout from "@/assets/kaanchi-kaviya-garden-layout.jpg";
+import modelCityLayout from "@/assets/kaanchi-model-city-layout.jpg";
+import vettriGreenFieldLayout from "@/assets/vettri-green-field-layout.jpg";
+import subamNagarLayout from "@/assets/kaanchi-subam-nagar-layout.jpg";
+import kaviyaQR from "@/assets/qr/kaviya-qr.png";
+import modelCityQR from "@/assets/qr/modelcity-qr.png";
+import vettriQR from "@/assets/qr/vettri-qr.png";
+
 import type { LucideIcon } from "lucide-react";
 
 interface LayoutInfo {
@@ -17,226 +51,367 @@ interface LayoutInfo {
   status: "open" | "limited" | "soldout";
   statusLabel: string;
   image: string;
-  plotSizes: string[];
-  priceRange: string;
-  totalPlots: number;
-  nearbyLandmarks: string[];
+  layoutImage?: string;
   amenities: { icon: LucideIcon; label: string }[];
 }
 
 const layoutData: Record<string, LayoutInfo> = {
-  "sunrise-enclave": {
-    name: "Sunrise Enclave",
-    location: "NH-48 Corridor, 32 km from City Centre, Chennai",
+  "kaanchi-kaviya-garden": {
+    name: "Kaanchi Kaviya Garden",
+    location: "Near Kanchipuram – Pannapakkam Nedunchaalai",
     approval: "DTCP Approved",
     status: "open",
     statusLabel: "Open for Booking",
-    image: layout1,
-    plotSizes: ["1200 sqft", "1500 sqft", "2400 sqft"],
-    priceRange: "₹18 Lakhs – ₹42 Lakhs",
-    totalPlots: 180,
-    nearbyLandmarks: [
-      "Proposed SIPCOT IT Park (3 km)",
-      "NH-48 Highway (0.5 km)",
-      "Kancheepuram Town (8 km)",
-      "Ponneri Rly. Station (5 km)",
-    ],
+    image: kaanchiLogo,
+    layoutImage: kaanchiKaviyaLayout,
     amenities: [
-      { icon: Car,      label: "40ft BT Roads" },
-      { icon: Zap,      label: "EB Line Provision" },
-      { icon: Droplets, label: "Water Facility" },
-      { icon: Shield,   label: "Compound Wall" },
-      { icon: TreePine, label: "Central Park" },
-      { icon: Lightbulb, label: "Street Lights" },
+      { icon: FileCheck, label: "DTCP & RERA Approved Gated Community" },
+      { icon: Car, label: "30ft & 23ft Wide Blacktop Roads" },
+      { icon: Shield, label: "24-Hour Security" },
+      { icon: Zap, label: "Individual EB Connections" },
+      { icon: Droplets, label: "Drinking Water Facility" },
+      { icon: Home, label: "Well-Developed Residential Area" },
+      { icon: Landmark, label: "Near Karunthandalam – Panappakkam Main Road" },
+      { icon: Lightbulb, label: "Arch Entrance & Street Lights" },
+      { icon: Building2, label: "Shops & Basic Facilities Nearby" },
+      { icon: Factory, label: "Near SIPCOT, Hyundai, Caparo & Industries" },
+      { icon: Map, label: "Near Arcot – Thimmasamudram Road" },
+      { icon: GraduationCap, label: "Nearby CBSE & Matriculation Schools" },
     ],
   },
-  "heritage-gardens": {
-    name: "Heritage Gardens",
-    location: "IT Expressway, 18 km from Tech Park, Chennai",
-    approval: "RERA Registered",
-    status: "limited",
-    statusLabel: "Limited Availability",
-    image: layout2,
-    plotSizes: ["1500 sqft", "2000 sqft", "3000 sqft"],
-    priceRange: "₹24 Lakhs – ₹68 Lakhs",
-    totalPlots: 240,
-    nearbyLandmarks: [
-      "Chennai-Bangalore Expressway (1 km)",
-      "Oragadam Industrial Hub (4 km)",
-      "GST Road (2 km)",
-      "Vandalur Zoo (6 km)",
-    ],
-    amenities: [
-      { icon: Car,      label: "40ft / 30ft Roads" },
-      { icon: Zap,      label: "EB Connection" },
-      { icon: Droplets, label: "Bore Well" },
-      { icon: Shield,   label: "Gated Entry" },
-      { icon: TreePine, label: "Landscaped Park" },
-      { icon: Lightbulb, label: "Solar Street Lights" },
-    ],
-  },
-  "meridian-valley": {
-    name: "Meridian Valley",
-    location: "Outer Ring Road, Near Proposed Metro, Chennai",
-    approval: "DTCP + RERA",
+
+  "kaanchi-model-city": {
+    name: "Kaanchi Model City",
+    location: "Ooveri - Kanchipuram",
+    approval: "DTCP Approved",
     status: "open",
     statusLabel: "Open for Booking",
-    image: layout3,
-    plotSizes: ["1200 sqft", "1800 sqft", "2400 sqft", "4800 sqft"],
-    priceRange: "₹32 Lakhs – ₹1.5 Cr",
-    totalPlots: 320,
-    nearbyLandmarks: [
-      "Proposed Metro Station (1.2 km)",
-      "Outer Ring Road (0.3 km)",
-      "Chennai Airport (22 km)",
-      "IT Corridor (9 km)",
-    ],
+    image: kaanchiModelCity,
+    layoutImage: modelCityLayout,
     amenities: [
-      { icon: Car,      label: "60ft / 40ft Roads" },
-      { icon: Zap,      label: "Underground EB" },
-      { icon: Droplets, label: "Municipal Water" },
-      { icon: Shield,   label: "24/7 Security" },
-      { icon: TreePine, label: "Jogging Track & Park" },
-      { icon: Lightbulb, label: "LED Street Lights" },
+      { icon: FileCheck, label: "DTCP & RERA Approved Gated Community" },
+      { icon: Droplets, label: "Drinking Water Facility" },
+      { icon: Bus, label: "24-Hour Bus Connectivity" },
+      { icon: MapPin, label: "1.2 km from Kanchipuram – Arakkonam Main Road" },
+      { icon: Map, label: "5 km from Chennai–Bengaluru Highway" },
+      { icon: Car, label: "0.5 km from Chennai–Bengaluru New Expressway" },
+      { icon: Factory, label: "Near L&T, Jaguar (Tata) & SIPCOT Industries" },
+      { icon: Landmark, label: "Located in Fast-Developing Area" },
+      { icon: Plane, label: "8 km from Greenfield Airport" },
+      { icon: GraduationCap, label: "Nearby Reputed Schools & Colleges" },
+      { icon: Home, label: "Surrounded by Residential Developments" },
+      { icon: Building2, label: "Flexible EMI Facility Available" },
+    ],
+  },
+
+  "Vettri-Green-Field": {
+    name: "Vettri Green Field",
+    location: "Parameshwaramangalam - Ranipet District",
+    approval: "DTCP Approved",
+    status: "open",
+    statusLabel: "Open for Booking",
+    image: greenfield,
+    layoutImage: vettriGreenFieldLayout,
+    amenities: [
+      { icon: FileCheck, label: "DTCP Approved Gated Community" },
+      { icon: Shield, label: "Compound Wall with 24-Hour Security" },
+      { icon: Droplets, label: "Drinking Water Facility" },
+      { icon: MapPin, label: "Just 50m from Karunthangal – Arakkonam Main Road" },
+      { icon: Map, label: "2 km from Chennai–Bengaluru Express Highway" },
+      { icon: Car, label: "500m from Upcoming Highway Project" },
+      { icon: Factory, label: "Near SIPCOT & Major Industrial Companies" },
+      { icon: Landmark, label: "Close to Chennai Green Field Project (6 km)" },
+      { icon: Bus, label: "Easy Access to Railway Station" },
+      { icon: GraduationCap, label: "Nearby Reputed Schools" },
+      { icon: Hospital, label: "Hospitals & Healthcare Facilities Nearby" },
+      { icon: Building2, label: "Colleges, Banks & Daily Essentials Nearby" },
+    ],
+  },
+
+  "kaanchi-subam-nagar": {
+    name: "Kaanchi Subam Nagar",
+    location: "Ooveri - Kanchipuram",
+    approval: "DTCP Approved",
+    status: "open",
+    statusLabel: "Open for Booking",
+    image: kaanchisubamnagar,
+    layoutImage: subamNagarLayout,
+    amenities: [
+      { icon: FileCheck, label: "DTCP & RERA Approved Gated Community" },
+      { icon: Droplets, label: "Drinking Water Facility" },
+      { icon: Bus, label: "24-Hour Bus Connectivity" },
+      { icon: MapPin, label: "1.2 km from Kanchipuram – Arakkonam Main Road" },
+      { icon: Map, label: "0.5 km from Chennai–Bengaluru New Express Highway" },
+      { icon: Car, label: "5 km from Chennai–Bengaluru Highway" },
+      { icon: Factory, label: "Near L&T, Caparo & SIPCOT Industrial Zone" },
+      { icon: Landmark, label: "Fast-Developing Growth Location" },
+      { icon: Plane, label: "8 km from Greenfield Airport" },
+      { icon: GraduationCap, label: "Nearby Reputed Schools & Colleges" },
+      { icon: Home, label: "Surrounded by Developed Residential Areas" },
+      { icon: CreditCard, label: "Flexible EMI Facility Available" },
+    ],
+  },
+
+  "thadshinamurthynagar": {
+    name: "Guru Thadshinamurthy Nagar",
+    location: "Govindhavadi - Kanchipuram",
+    approval: "DTCP Approved",
+    status: "open",
+    statusLabel: "Open for Booking",
+    image: thadshinamurthy,
+    layoutImage: govindhavadiLayout,
+    amenities: [
+      { icon: FileCheck, label: "DTCP & RERA Approved Layout" },
+      { icon: Shield, label: "Clear & Clean Title Deed" },
+      { icon: Map, label: "Prime Location – 0.2 km from Chennai–Bengaluru NH" },
+      { icon: MapPin, label: "Located in Kanchipuram – Near Chengalpattu" },
+      { icon: Home, label: "Suitable for Immediate House Construction" },
+      { icon: Bus, label: "24-Hour Bus Facility" },
+      { icon: Landmark, label: "Well-Developed Infrastructure" },
+      { icon: Factory, label: "Near L&T, Caparo, Mahindra World City & SIPCOT" },
+      { icon: TreePine, label: "Good Groundwater Facility" },
+      { icon: Hospital, label: "Easy Access to Hospitals" },
+      { icon: GraduationCap, label: "Nearby Reputed Schools" },
+      { icon: Building2, label: "Approved Residential Community" },
     ],
   },
 };
 
-// Updated badge colors to match the "Green/Completed" look from screenshot if needed,
-// but kept your variable names.
 const statusClass = {
-  open:    "bg-green-500 text-white",
+  open: "bg-green-500 text-white",
   limited: "bg-orange-500 text-white",
   soldout: "bg-red-500 text-white",
 };
 
 export default function LayoutDetail() {
-  const { id }  = useParams<{ id: string }>();
-  const layout  = layoutData[id ?? ""] ?? layoutData["sunrise-enclave"];
+  const { id } = useParams<{ id: string }>();
+  const layout = layoutData[id ?? ""] ?? layoutData["kaanchi-kaviya-garden"];
+  const qrConfig: Record<string, { qr: string; mapUrl: string }> = {
+  "kaanchi-kaviya-garden": {
+    qr: kaviyaQR,
+    mapUrl: "https://www.mappls.com/gk4o4n",
+  },
+  "kaanchi-model-city": {
+    qr: modelCityQR,
+    mapUrl: "https://maps.app.goo.gl/DEfoK8wqaX4tZHDa6?g_st=ic",
+  },
+  "Vettri-Green-Field": {
+    qr: vettriQR,
+    mapUrl: "https://maps.app.goo.gl/giLTvfsJmr56txWc8?g_st=ic",
+  },
+};
+
+const qrData = qrConfig[id ?? ""];
+
+  const projectFolders: Record<string, string> = {
+    "kaanchi-kaviya-garden": "Kaanchi-Kaviya-Gardern",
+    "kaanchi-model-city": "Kaanchi-Model-City",
+    "Vettri-Green-Field": "Vettri-Green-Field",
+    "kaanchi-subam-nagar": "Kaanchi-Subam-Nagar",
+    "thadshinamurthynagar": "Guru-Thadshinamurthy-Nagar",
+  };
+
+  const folderName =
+    projectFolders[id ?? ""] ?? "Kaanchi-Kaviya-Gardern";
+
+  const images = import.meta.glob(
+    "/src/assets/gallery/*/*.{jpg,png,jpeg,JPG,PNG}",
+    { eager: true }
+  );
+
+  const galleryImages = Object.entries(images)
+    .filter(([path]) => path.includes(`/gallery/${folderName}/`))
+    .map(([, module]) => (module as any).default);
+
+  const [selectedImage, setSelectedImage] = useState<number | null>(null);
+
+  const nextImage = () => {
+    if (selectedImage !== null) {
+      setSelectedImage((selectedImage + 1) % galleryImages.length);
+    }
+  };
+
+  const prevImage = () => {
+    if (selectedImage !== null) {
+      setSelectedImage(
+        (selectedImage - 1 + galleryImages.length) %
+          galleryImages.length
+      );
+    }
+  };
 
   return (
-    <main className="pt-24 pb-16 bg-offwhite min-h-screen px-4 sm:px-6 lg:px-8">
-      <div className="container mx-auto max-w-7xl">
-        
-        {/* Back Navigation */}
-        <Link to="/" className="inline-flex items-center gap-2 text-navy/60 hover:text-navy font-body font-medium mb-6 transition-colors">
-          <ArrowLeft className="w-4 h-4" /> Back to Projects
-        </Link>
+    <>
+      <main className="pt-24 pb-16 bg-offwhite min-h-screen px-4">
+        <div className="container mx-auto max-w-6xl">
+          <Link
+            to="/projects"
+            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy mb-6"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Projects
+          </Link>
 
-        {/* Main Clean Card Layout */}
-        <div className="bg-white rounded-3xl p-6 lg:p-8 shadow-sm border border-gold/10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
-
-            {/* LEFT COLUMN: Visuals & Status */}
-            <div className="flex flex-col gap-6">
+          <div className="bg-white rounded-3xl shadow-sm border border-gold/10 p-8">
+            <div className="grid lg:grid-cols-2 gap-10">
               <ScrollReveal>
-                <div className="relative rounded-2xl overflow-hidden aspect-[4/3] group shadow-inner">
-                  {/* Status Badge - Top Left */}
-                  <span className={`absolute top-6 left-6 z-10 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider shadow-sm ${statusClass[layout.status]}`}>
+                <div className="relative rounded-2xl overflow-hidden">
+                  <span
+                    className={`absolute top-4 left-4 px-4 py-1 rounded-full text-xs font-bold ${statusClass[layout.status]}`}
+                  >
                     {layout.statusLabel}
                   </span>
-                  
-                  {/* Image */}
+
                   <img
                     src={layout.image}
                     alt={layout.name}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-[400px] object-contain bg-white p-10"
                   />
-                  
-                  {/* Site View Label - Bottom Left */}
-                  <div className="absolute bottom-6 left-6 bg-navy/80 backdrop-blur-sm text-offwhite px-4 py-2 rounded-lg text-xs font-semibold uppercase tracking-wide flex items-center gap-2">
-                    <MapPin className="w-3 h-3 text-gold" /> Site View
-                  </div>
                 </div>
               </ScrollReveal>
 
-              {/* Project Logo Area (Placeholder for structure match) */}
-              <div className="hidden lg:flex items-center justify-center p-8 bg-offwhite/50 rounded-2xl border border-dashed border-gold/20">
-                <div className="text-center">
-                   <h3 className="font-display text-xl text-navy font-bold">{layout.name}</h3>
-                   <p className="text-xs text-navy/50 font-body mt-1">Master Plan & Layout View</p>
-                </div>
-              </div>
-            </div>
-
-            {/* RIGHT COLUMN: Details & Actions */}
-            <div className="flex flex-col justify-between">
               <div>
-                {/* Header Section */}
-                <div className="flex justify-between items-start mb-8">
-                  <div>
-                    <h1 className="font-display text-3xl sm:text-4xl font-bold text-navy mb-3">
-                      {layout.name}
-                    </h1>
-                    <p className="flex items-center gap-2 text-navy/70 font-body text-sm">
-                      <MapPin className="w-4 h-4 text-gold flex-shrink-0" />
-                      {layout.location}
-                    </p>
-                  </div>
-                  
-                  {/* QR Code Section */}
-                  <div className="hidden sm:flex flex-col items-center gap-2">
-                    <div className="w-20 h-20 bg-white border border-gold/20 rounded-xl flex items-center justify-center shadow-sm">
-                      <QrCode className="w-10 h-10 text-navy" />
-                    </div>
-                    <span className="text-[10px] text-gold font-bold uppercase tracking-wider">Scan to Visit</span>
-                  </div>
-                </div>
+               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+  
 
-                {/* Info Pills Grid (Amenities & Stats) */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                   {/* Approval Badge */}
-                   <div className="flex items-center gap-3 p-4 rounded-xl bg-offwhite border border-gold/10">
-                      <CheckCircle2 className="w-5 h-5 text-green-600" />
-                      <span className="font-body text-sm font-semibold text-navy">{layout.approval}</span>
-                   </div>
-                   
-                   {/* Price Badge */}
-                   <div className="flex items-center gap-3 p-4 rounded-xl bg-offwhite border border-gold/10">
-                      <Download className="w-5 h-5 text-gold" /> {/* Using Download icon as generic money placeholder or change to IndianRupee if avail */}
-                      <span className="font-body text-sm font-semibold text-navy">{layout.priceRange}</span>
-                   </div>
 
-                   {/* Dynamic Amenities */}
-                   {layout.amenities.map(({ icon: Icon, label }) => (
-                    <div key={label} className="flex items-center gap-3 p-4 rounded-xl bg-offwhite border border-gold/10 hover:border-gold/30 transition-colors">
-                      <Icon className="w-5 h-5 text-gold" />
-                      <span className="font-body text-sm font-medium text-navy/80">{label}</span>
+</div>
+<div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-6">
+  {/* LEFT SIDE */}
+  <div>
+    <h1 className="text-3xl font-bold text-navy">
+      {layout.name}
+    </h1>
+
+    <p className="flex items-center gap-2 text-navy/70 mt-2">
+      <MapPin className="w-4 h-4 text-gold" />
+      {layout.location}
+    </p>
+  </div>
+
+  {/* RIGHT SIDE */}
+  {qrData && (
+    <div className="bg-white border border-gold/20 rounded-xl shadow-md p-3 text-center w-fit">
+      <p className="text-xs font-semibold text-navy mb-1">
+        Click for location
+      </p>
+
+      <a
+        href={qrData.mapUrl}
+        target="_blank"
+        rel="noreferrer"
+      >
+        <img
+          src={qrData.qr}
+          alt="Location QR"
+          className="w-24 h-24 object-contain hover:scale-105 transition cursor-pointer"
+        />
+      </a>
+    </div>
+  )}
+
+</div>
+
+                
+     
+
+                <div className="grid grid-cols-2 gap-4 mb-8">
+                  {layout.amenities.map(({ icon: Icon, label }) => (
+                    <div
+                      key={label}
+                      className="flex items-center gap-2 p-3 bg-offwhite rounded-lg border border-gold/10"
+                    >
+                      <Icon className="w-4 h-4 text-gold" />
+                      <span className="text-sm">{label}</span>
                     </div>
                   ))}
                 </div>
-              </div>
 
-              {/* Bottom Actions */}
-              <div className="space-y-6 pt-6 border-t border-gold/10">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid sm:grid-cols-2 gap-4">
                   <a
-                    href="https://wa.me/919443729991" 
-                    target="_blank" 
+                    href="https://wa.me/919443729991"
+                    target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white py-4 rounded-xl font-body font-bold text-sm shadow-sm transition-all hover:-translate-y-0.5"
+                    className="flex items-center justify-center gap-2 bg-[#25D366] text-white py-3 rounded-xl font-bold"
                   >
-                    <MessageCircle className="w-5 h-5" /> WhatsApp
+                    <MessageCircle className="w-4 h-4" />
+                    WhatsApp
                   </a>
+
                   <a
                     href="tel:+919443729991"
-                    className="flex items-center justify-center gap-2 border border-navy/10 text-navy hover:bg-navy hover:text-white py-4 rounded-xl font-body font-bold text-sm transition-all duration-300"
+                    className="flex items-center justify-center gap-2 border border-navy text-navy py-3 rounded-xl font-bold hover:bg-navy hover:text-white transition"
                   >
-                    <Phone className="w-5 h-5" /> Call Now
+                    <Phone className="w-4 h-4" />
+                    Call Now
                   </a>
                 </div>
-                
-                {/* Additional Links */}
-                <div className="flex items-center justify-center gap-6 text-xs font-body font-medium text-navy/50">
-                  <span className="flex items-center gap-1.5"><Shield className="w-3 h-3" /> 100% Clear Documents</span>
-                  <span className="flex items-center gap-1.5"><Car className="w-3 h-3" /> Site Visit Available</span>
+              </div>
+            </div>
+
+            {/* Gallery Section */}
+            <div className="mt-16">
+              <h2 className="text-2xl font-bold text-navy mb-6 text-center">
+                Project Gallery
+              </h2>
+
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                {galleryImages.map((img, index) => (
+                  <img
+                    key={index}
+                    src={img}
+                    alt="Gallery"
+                    onClick={() => setSelectedImage(index)}
+                    className="w-full h-60 object-cover rounded-xl shadow-md hover:scale-105 transition duration-300 cursor-pointer"
+                  />
+                ))}
+              </div>
+            </div>
+
+            {layout.layoutImage && (
+              <div className="mt-16">
+                <h2 className="text-2xl font-bold text-navy mb-6 text-center">
+                  Layout Map
+                </h2>
+
+                <div className="rounded-2xl overflow-hidden shadow-xl border border-gold/20">
+                  <img
+                    src={layout.layoutImage}
+                    alt="Layout Plan"
+                    className="w-full h-auto object-cover"
+                  />
+                  
                 </div>
               </div>
-
-            </div>
+            )}
           </div>
         </div>
-      </div>
-    </main>
+      </main>
+
+      {selectedImage !== null && (
+        <div className="fixed inset-0 bg-black/90 flex items-center justify-center z-50">
+          <button
+            onClick={() => setSelectedImage(null)}
+            className="absolute top-6 right-8 text-white"
+          >
+            <X size={32} />
+          </button>
+
+          <button onClick={prevImage} className="absolute left-6 text-white">
+            <ChevronLeft size={40} />
+          </button>
+
+          <img
+            src={galleryImages[selectedImage]}
+            alt="Full View"
+            className="max-h-[80%] max-w-[90%] rounded-xl"
+          />
+
+          <button onClick={nextImage} className="absolute right-6 text-white">
+            <ChevronRight size={40} />
+          </button>
+        </div>
+      )}
+    </>
   );
 }

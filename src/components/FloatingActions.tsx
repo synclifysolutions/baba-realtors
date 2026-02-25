@@ -5,7 +5,7 @@ export default function FloatingActions() {
     <div className="fixed bottom-6 right-5 z-50 flex flex-col items-end gap-3">
       {/* WhatsApp */}
       <a
-        href="https://wa.me/919876543210?text=Hello,%20I'm%20interested%20in%20your%20plots"
+        href="https://wa.me/9171085999?text=Hello,%20I'm%20interested%20in%20your%20plots"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
@@ -19,7 +19,7 @@ export default function FloatingActions() {
 
       {/* Call */}
       <a
-        href="tel:+91"
+        href="tel:+919171085999"
         aria-label="Call us"
         className="animate-gold-pulse w-13 h-13 rounded-full flex items-center justify-center bg-gold-gradient text-navy shadow-gold hover:scale-110 transition-transform duration-300"
         style={{ width: "52px", height: "52px" }}
