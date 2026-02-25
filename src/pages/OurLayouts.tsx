@@ -14,7 +14,7 @@ type Status = "all" | "ongoing" | "completed" | "limited";
 const allLayouts = [
   {
     id: "kaanchi-kaviya-garden",
-    name: "Kaanchi Kaviya Garden",
+    name: "Kaanchi Kaaviya Garden",
     location: "Near Kanchipuram – Pannapakkam Nedunchaalai",
     image: kaanchiLogo,
     status: "ongoing" as const,
@@ -22,7 +22,7 @@ const allLayouts = [
   },
   {
     id: "kaanchi-model-city",
-    name: "Kaanchi Model City",
+    name: "Kanchi Model City",
     location: "Ooveri - Kanchipuram",
     image: kaanchiModelCity,
     status: "ongoing" as const,
@@ -38,7 +38,7 @@ const allLayouts = [
   },
   {
     id: "kaanchi-subam-nagar",
-    name: "Kaanchi Subam Nagar",
+    name: "Kanchi Subam Nagar",
     location: "Ooveri - Kanchipuram",
     image: kaanchisubamnagar,
     status: "ongoing" as const,
@@ -60,9 +60,9 @@ export default function OurLayouts() {
   return (
     <main className="pt-24 min-h-screen bg-offwhite">
 
-      {/* Header */}
-      <section className="py-16 bg-navy text-center">
-        <div className="container mx-auto px-6">
+      {/* Header with Blueprint Grid Background */}
+      <section className="py-16 bg-navy blueprint-overlay relative overflow-hidden text-center">
+        <div className="container mx-auto px-6 relative z-10">
           <p className="text-gold mb-3">Our Portfolio</p>
           <h1 className="text-4xl sm:text-5xl font-semibold text-white">
             Explore Our Layouts
@@ -73,15 +73,13 @@ export default function OurLayouts() {
         </div>
       </section>
 
-      {/* Grid */}
+      {/* Grid Section */}
       <section className="py-16">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
 
             {allLayouts.map((layout, i) => (
               <ScrollReveal key={layout.id} delay={i * 100}>
-
-                {/* CARD */}
                 <div className="group bg-navy rounded-xl overflow-hidden h-full flex flex-col shadow-lg transition-all duration-500 transform hover:-translate-y-3 hover:shadow-2xl hover:shadow-gold/20">
 
                   {/* Image */}
@@ -96,18 +94,15 @@ export default function OurLayouts() {
                   {/* Content */}
                   <div className="p-8 flex flex-col flex-1">
 
-                    {/* Title */}
                     <h2 className="font-display text-2xl md:text-3xl font-semibold text-white mb-3 leading-snug transition-colors duration-300 group-hover:text-gold">
                       {layout.name}
                     </h2>
 
-                    {/* Location */}
                     <p className="flex items-center gap-2 text-sm text-white/80 mb-6">
                       <MapPin className="w-4 h-4 text-gold" />
                       {layout.location}
                     </p>
 
-                    {/* Button */}
                     <Link
                       to={`/layouts/${layout.id}`}
                       className="mt-auto w-full flex items-center justify-center gap-2 text-sm font-semibold bg-white text-navy py-3 rounded transition-all duration-300 group-hover:bg-gold group-hover:text-navy"
@@ -118,7 +113,6 @@ export default function OurLayouts() {
 
                   </div>
                 </div>
-
               </ScrollReveal>
             ))}
 

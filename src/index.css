@@ -424,6 +424,21 @@
   animation-delay: 0.8s;
 }
 
+@keyframes rollFromRight {
+  0% {
+    transform: translateX(250px) rotate(720deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+.timeline-roll {
+  animation: rollFromRight 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @keyframes fragmentJoin {
   0% {
     opacity: 0;

@@ -1,5 +1,14 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, Clock, Facebook, Instagram, Linkedin, Youtube, MapPin } from "lucide-react";
+import {
+  Phone,
+  Mail,
+  Clock,
+  Facebook,
+  Instagram,
+  Linkedin,
+  Youtube,
+  MapPin,
+} from "lucide-react";
 import babaLogo from "../assets/babalogo.png";
 
 const layoutLinks = [
@@ -11,23 +20,22 @@ const layoutLinks = [
 ];
 
 const quickLinks = [
-  { label: "Home",        href: "/" },
-  { label: "Our Layouts", href: "/layouts" },
-  { label: "Contact",     href: "/contact" },
-  { label: "Why Land?",   href: "/#why-invest" },
+  { label: "Home", href: "/" },
+  { label: "Our Projects", href: "/layouts" },
+  { label: "Contact", href: "/contact" },
+  { label: "Why Land?", href: "/#why-invest" },
 ];
 
 const socialLinks = [
-  { icon: Facebook,  href: "#", label: "Facebook" },
+  { icon: Facebook, href: "#", label: "Facebook" },
   { icon: Instagram, href: "#", label: "Instagram" },
-  { icon: Linkedin,  href: "#", label: "LinkedIn" },
-  { icon: Youtube,   href: "#", label: "YouTube" },
+  { icon: Linkedin, href: "#", label: "LinkedIn" },
+  { icon: Youtube, href: "#", label: "YouTube" },
 ];
 
 export default function Footer() {
   return (
     <footer className="bg-navy-deep border-t-2 border-gold/30 relative overflow-hidden">
-      
       <div
         className="absolute inset-0 opacity-[0.03] pointer-events-none"
         style={{
@@ -39,11 +47,9 @@ export default function Footer() {
 
       <div className="container mx-auto px-6 py-16 relative">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-
+          
           {/* Brand */}
           <div className="lg:col-span-1 text-center">
-
-            {/* White Logo Box Centered */}
             <div className="mb-6 flex justify-center">
               <div className="bg-white rounded-md px-5 py-4 shadow-md inline-flex items-center justify-center">
                 <img
@@ -55,7 +61,8 @@ export default function Footer() {
             </div>
 
             <p className="text-offwhite/60 text-sm font-body leading-relaxed mb-6 max-w-xs mx-auto">
-              Trusted land developers delivering DTCP & RERA approved gated community plots across prime growth corridors since 2005.
+              Trusted land developers delivering DTCP & RERA approved gated
+              community plots across prime growth corridors since 2005.
             </p>
 
             <div className="flex items-center justify-center gap-3">
@@ -70,12 +77,11 @@ export default function Footer() {
                 </a>
               ))}
             </div>
-
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-display text-offwhite font-medium text-base mb-5 relative">
+            <h3 className="font-display text-offwhite font-medium text-base mb-5">
               Quick Links
               <span className="block w-8 h-0.5 bg-gold-gradient mt-2" />
             </h3>
@@ -93,10 +99,10 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Our Layouts */}
+          {/* Our Projects */}
           <div>
-            <h3 className="font-display text-offwhite font-medium text-base mb-5 relative">
-              Our Layouts
+            <h3 className="font-display text-offwhite font-medium text-base mb-5">
+              Our Projects
               <span className="block w-8 h-0.5 bg-gold-gradient mt-2" />
             </h3>
             <ul className="space-y-3">
@@ -115,7 +121,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="font-display text-offwhite font-medium text-base mb-5 relative">
+            <h3 className="font-display text-offwhite font-medium text-base mb-5">
               Contact Us
               <span className="block w-8 h-0.5 bg-gold-gradient mt-2" />
             </h3>
@@ -123,46 +129,65 @@ export default function Footer() {
               <li className="flex gap-3 items-start">
                 <MapPin className="w-4 h-4 text-gold mt-0.5 flex-shrink-0" />
                 <span className="text-offwhite/60 text-sm font-body leading-relaxed">
-                  46/70 North, N Park St, Venkatapuram, Ambattur,<br />Chennai, Tamil Nadu 600053 
+                  46/70 North, N Park St, Venkatapuram, Ambattur,<br />
+                  Chennai, Tamil Nadu 600053
                 </span>
               </li>
+
               <li className="flex gap-3 items-center">
-  <Phone className="w-4 h-4 text-gold flex-shrink-0" />
-  <a
-    href="tel:+919171085999"
-    className="text-offwhite/60 hover:text-gold text-sm font-body transition-colors"
-  >
-    +91 9171085999
-  </a>
-</li>
+                <Phone className="w-4 h-4 text-gold flex-shrink-0" />
+                <a
+                  href="tel:+919171085999"
+                  className="text-offwhite/60 hover:text-gold text-sm font-body transition-colors"
+                >
+                  +91 9171085999
+                </a>
+              </li>
+
               <li className="flex gap-3 items-center">
-  <Mail className="w-4 h-4 text-gold flex-shrink-0" />
-  <a
-    href="mailto:babarealtors14@gmail.com"
-    className="text-offwhite/60 hover:text-gold text-sm font-body transition-colors"
-  >
-    babarealtors14@gmail.com
-  </a>
-</li>
+                <Mail className="w-4 h-4 text-gold flex-shrink-0" />
+                <a
+                  href="mailto:babarealtors14@gmail.com"
+                  className="text-offwhite/60 hover:text-gold text-sm font-body transition-colors"
+                >
+                  babarealtors14@gmail.com
+                </a>
+              </li>
+
               <li className="flex gap-3 items-start">
                 <Clock className="w-4 h-4 text-gold mt-0.5 flex-shrink-0" />
                 <span className="text-offwhite/60 text-sm font-body leading-relaxed">
-                  Mon–Sat: 9 AM – 7 PM<br />Sun: 10 AM – 5 PM
+                  Mon–Sat: 9 AM – 7 PM<br />
+                  Sun: 10 AM – 5 PM
                 </span>
               </li>
             </ul>
           </div>
-
         </div>
 
-        {/* Bottom */}
-        <div className="border-t border-gold/10 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        {/* Bottom Section */}
+        <div className="border-t border-gold/10 mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          
           <p className="text-offwhite/40 text-xs font-body">
             © {new Date().getFullYear()} LandMark Estates. All rights reserved.
           </p>
+
           <p className="text-offwhite/30 text-xs font-body">
             DTCP Approved · RERA Registered · 100% Clear Titles
           </p>
+
+          <p className="text-offwhite/40 text-xs font-body">
+            Developed by{" "}
+            <a
+              href="https://synclifysolutions.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gold hover:text-gold-light transition-colors font-medium"
+            >
+              SynclifySolutions
+            </a>
+          </p>
+
         </div>
       </div>
     </footer>

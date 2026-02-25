@@ -111,7 +111,7 @@ export default function HeroSection() {
         >
           {/* BABA REALTORS */}
           {"BABA REALTORS".split("").map((char, index) => (
-            <motion.span key={index} variants={letter} className="inline-block">
+            <motion.span key={`title1-${index}`} variants={letter} className="inline-block">
               {char === " " ? "\u00A0" : char}
             </motion.span>
           ))}
@@ -121,7 +121,7 @@ export default function HeroSection() {
           {/* Building Tomorrow’s */}
           <span className="block text-gold-gradient mt-2">
             {"Building Tomorrow’s".split("").map((char, index) => (
-              <motion.span key={index} variants={letter} className="inline-block">
+              <motion.span key={`title2-${index}`} variants={letter} className="inline-block">
                 {char === " " ? "\u00A0" : char}
               </motion.span>
             ))}
@@ -130,7 +130,7 @@ export default function HeroSection() {
           {/* Landmarks */}
           <span className="block text-gold-gradient">
             {"Landmarks.".split("").map((char, index) => (
-              <motion.span key={index} variants={letter} className="inline-block">
+              <motion.span key={`title3-${index}`} variants={letter} className="inline-block">
                 {char === " " ? "\u00A0" : char}
               </motion.span>
             ))}
@@ -161,13 +161,6 @@ export default function HeroSection() {
           >
             View Available Plots
           </Link>
-
-          <a
-            href="#brochure"
-            className="font-body font-semibold text-sm tracking-wide border border-gold/60 text-gold px-8 py-4 rounded hover:bg-gold/10 hover:border-gold transition-all duration-300 w-full sm:w-auto text-center"
-          >
-            Download Brochure
-          </a>
         </motion.div>
       </div>
 

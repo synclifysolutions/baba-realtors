@@ -5,7 +5,7 @@ import babaLogo from "../assets/babalogo.png";
 
 const navLinks = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
+  { label: "About Us", href: "/about" },
   { label: "Projects", href: "/layouts" },
   { label: "Contact", href: "/contact" },
 ];
@@ -13,27 +13,27 @@ const navLinks = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [animateLogo, setAnimateLogo] = useState(true);
+  const [animateLogo, setAnimateLogo] = useState(false);
   const location = useLocation();
 
   const isHome = location.pathname === "/";
 
+  // Animate ONLY on first load / refresh
+  useEffect(() => {
+    setAnimateLogo(true);
+  }, []);
+
+  // Only handle background change on scroll
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 40);
-
-      if (window.scrollY < 20 && isHome) {
-        setAnimateLogo(false);
-        setTimeout(() => {
-          setAnimateLogo(true);
-        }, 50);
-      }
     };
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, [isHome]);
+  }, []);
 
+  // Close mobile menu when route changes
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname]);
@@ -47,15 +47,14 @@ export default function Navbar() {
             : "bg-transparent"
         }`}
       >
-        {/* ✅ Reduced overall navbar height */}
         <div className="container mx-auto flex items-center justify-between py-1.5 px-6">
 
           {/* LOGO */}
           <Link to="/" className="flex items-center gap-3 group">
 
-            {/* Smaller Logo Box */}
             <div className="relative bg-white px-3 py-2 rounded-md shadow-md flex items-center justify-center overflow-hidden">
 
+              {/* Animation fragments only on load */}
               {animateLogo && (
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                   <div className="logo-fragment fragment-1" />
@@ -65,17 +64,16 @@ export default function Navbar() {
                 </div>
               )}
 
-              {/* Smaller Logo Image */}
+              {/* 🔥 Bigger Logo WITHOUT changing navbar height */}
               <img
                 src={babaLogo}
                 alt="Baba Realtors Logo"
-                className={`h-14 w-auto object-contain relative z-10 ${
+                className={`h-14 w-auto object-contain relative z-10 scale-[1.5] transition-transform duration-700 ${
                   animateLogo ? "logo-main-animate" : ""
                 }`}
               />
             </div>
 
-            {/* Brand Text Smaller */}
             <div className="flex flex-col items-center leading-none">
               <span className="text-offwhite text-xl font-light tracking-[0.3em]">
                 BABA
