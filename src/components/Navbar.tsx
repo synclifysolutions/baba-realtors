@@ -51,10 +51,8 @@ export default function Navbar() {
 
           {/* LOGO */}
           <Link to="/" className="flex items-center gap-3 group">
-
             <div className="relative bg-white px-3 py-2 rounded-md shadow-md flex items-center justify-center overflow-hidden">
 
-              {/* Animation fragments only on load */}
               {animateLogo && (
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                   <div className="logo-fragment fragment-1" />
@@ -64,7 +62,6 @@ export default function Navbar() {
                 </div>
               )}
 
-              {/* 🔥 Bigger Logo WITHOUT changing navbar height */}
               <img
                 src={babaLogo}
                 alt="Baba Realtors Logo"
@@ -89,7 +86,6 @@ export default function Navbar() {
                 REALTORS
               </span>
             </div>
-
           </Link>
 
           {/* Desktop Nav */}
@@ -130,6 +126,41 @@ export default function Navbar() {
             {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
 
+        </div>
+
+        {/* ✅ MOBILE MENU */}
+        <div
+          className={`md:hidden overflow-hidden transition-all duration-500 ${
+            menuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
+          }`}
+        >
+          <div className="bg-navy/95 backdrop-blur-md border-t border-gold/10 px-6 py-4 space-y-4">
+
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                to={link.href}
+                className="block text-offwhite/90 hover:text-gold text-sm tracking-wider"
+              >
+                {link.label}
+              </Link>
+            ))}
+
+            <a
+              href="tel:+919171085999"
+              className="block text-gold-light border border-gold/30 px-3 py-2 rounded text-center"
+            >
+              +91 91710 85999
+            </a>
+
+            <Link
+              to="/contact"
+              className="block bg-gold-gradient text-navy py-2 rounded text-center font-semibold"
+            >
+              Enquire Now
+            </Link>
+
+          </div>
         </div>
       </header>
     </>
