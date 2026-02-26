@@ -1,4 +1,4 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import {
   MapPin,
@@ -185,23 +185,24 @@ const statusClass = {
 
 export default function LayoutDetail() {
   const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
   const layout = layoutData[id ?? ""] ?? layoutData["kaanchi-kaviya-garden"];
   const qrConfig: Record<string, { qr: string; mapUrl: string }> = {
-  "kaanchi-kaviya-garden": {
-    qr: kaviyaQR,
-    mapUrl: "https://www.mappls.com/gk4o4n",
-  },
-  "kaanchi-model-city": {
-    qr: modelCityQR,
-    mapUrl: "https://maps.app.goo.gl/DEfoK8wqaX4tZHDa6?g_st=ic",
-  },
-  "Vettri-Green-Field": {
-    qr: vettriQR,
-    mapUrl: "https://maps.app.goo.gl/giLTvfsJmr56txWc8?g_st=ic",
-  },
-};
+    "kaanchi-kaviya-garden": {
+      qr: kaviyaQR,
+      mapUrl: "https://www.mappls.com/gk4o4n",
+    },
+    "kaanchi-model-city": {
+      qr: modelCityQR,
+      mapUrl: "https://maps.app.goo.gl/DEfoK8wqaX4tZHDa6?g_st=ic",
+    },
+    "Vettri-Green-Field": {
+      qr: vettriQR,
+      mapUrl: "https://maps.app.goo.gl/giLTvfsJmr56txWc8?g_st=ic",
+    },
+  };
 
-const qrData = qrConfig[id ?? ""];
+  const qrData = qrConfig[id ?? ""];
 
   const projectFolders: Record<string, string> = {
     "kaanchi-kaviya-garden": "Kaanchi-Kaviya-Gardern",
@@ -211,8 +212,7 @@ const qrData = qrConfig[id ?? ""];
     "thadshinamurthynagar": "Guru-Thadshinamurthy-Nagar",
   };
 
-  const folderName =
-    projectFolders[id ?? ""] ?? "Kaanchi-Kaviya-Gardern";
+  const folderName = projectFolders[id ?? ""] ?? "Kaanchi-Kaviya-Gardern";
 
   const images = import.meta.glob(
     "/src/assets/gallery/*/*.{jpg,png,jpeg,JPG,PNG}",
@@ -234,115 +234,113 @@ const qrData = qrConfig[id ?? ""];
   const prevImage = () => {
     if (selectedImage !== null) {
       setSelectedImage(
-        (selectedImage - 1 + galleryImages.length) %
-          galleryImages.length
+        (selectedImage - 1 + galleryImages.length) % galleryImages.length
       );
     }
   };
 
   return (
     <>
-      <main className="pt-24 pb-16 bg-offwhite min-h-screen px-4">
+      <main className="pt-24 pb-16 bg-offwhite min-h-screen px-4 md:px-6">
         <div className="container mx-auto max-w-6xl">
-          <Link
-            to="/projects"
-            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy mb-6"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to Projects
-          </Link>
+         <button
+  onClick={() => navigate(-1)}
+  className="inline-flex items-center gap-2 text-navy/60 hover:text-navy mb-6"
+>
+  <ArrowLeft className="w-4 h-4" />
+  Back to Projects
+</button>
 
-          <div className="bg-white rounded-3xl shadow-sm border border-gold/10 p-8">
-            <div className="grid lg:grid-cols-2 gap-10">
+          {/* FIX: Changed `p-8` to `p-4 sm:p-8` for more mobile screen space */}
+          <div className="bg-white rounded-3xl shadow-sm border border-gold/10 p-4 sm:p-8">
+            <div className="grid lg:grid-cols-2 gap-8 lg:gap-10">
+              
               <ScrollReveal>
-                <div className="relative rounded-2xl overflow-hidden">
+                <div className="relative rounded-2xl overflow-hidden border border-gray-100">
                   <span
-                    className={`absolute top-4 left-4 px-4 py-1 rounded-full text-xs font-bold ${statusClass[layout.status]}`}
+                    className={`absolute top-4 left-4 px-4 py-1 rounded-full text-xs font-bold shadow-sm ${statusClass[layout.status]}`}
                   >
                     {layout.statusLabel}
                   </span>
 
+                  {/* FIX: Adjusted height for mobile so it's not a huge empty box */}
                   <img
                     src={layout.image}
                     alt={layout.name}
-                    className="w-full h-[400px] object-contain bg-white p-10"
+                    className="w-full h-[220px] sm:h-[300px] md:h-[400px] object-contain bg-white p-4 md:p-10"
                   />
                 </div>
               </ScrollReveal>
 
               <div>
-               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-  
+                {/* FIX: Removed duplicate div and ensured flex wraps well on mobile */}
+                <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-6 mb-8">
+                  {/* LEFT SIDE */}
+                  <div>
+                    {/* FIX: Added `leading-tight` to prevent chopped text at the bottom */}
+                    <h1 className="text-3xl sm:text-4xl font-bold text-navy leading-tight">
+                      {layout.name}
+                    </h1>
 
+                    <p className="flex items-center gap-2 text-navy/70 mt-3 sm:mt-2 text-sm sm:text-base">
+                      <MapPin className="w-5 h-5 shrink-0 text-gold" />
+                      {layout.location}
+                    </p>
+                  </div>
 
-</div>
-<div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-6">
-  {/* LEFT SIDE */}
-  <div>
-    <h1 className="text-3xl font-bold text-navy">
-      {layout.name}
-    </h1>
+                  {/* RIGHT SIDE (QR Code) */}
+                  {qrData && (
+                    <div className="bg-white border border-gold/20 rounded-xl shadow-md p-4 text-center w-full md:w-fit flex flex-col items-center">
+                      <p className="text-xs font-semibold text-navy mb-2">
+                        Click for location
+                      </p>
 
-    <p className="flex items-center gap-2 text-navy/70 mt-2">
-      <MapPin className="w-4 h-4 text-gold" />
-      {layout.location}
-    </p>
-  </div>
+                      <a
+                        href={qrData.mapUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-block"
+                      >
+                        <img
+                          src={qrData.qr}
+                          alt="Location QR"
+                          className="w-24 h-24 object-contain hover:scale-105 transition cursor-pointer"
+                        />
+                      </a>
+                    </div>
+                  )}
+                </div>
 
-  {/* RIGHT SIDE */}
-  {qrData && (
-    <div className="bg-white border border-gold/20 rounded-xl shadow-md p-3 text-center w-fit">
-      <p className="text-xs font-semibold text-navy mb-1">
-        Click for location
-      </p>
-
-      <a
-        href={qrData.mapUrl}
-        target="_blank"
-        rel="noreferrer"
-      >
-        <img
-          src={qrData.qr}
-          alt="Location QR"
-          className="w-24 h-24 object-contain hover:scale-105 transition cursor-pointer"
-        />
-      </a>
-    </div>
-  )}
-
-</div>
-
-                
-     
-
-                <div className="grid grid-cols-2 gap-4 mb-8">
+                {/* FIX: Changed to `grid-cols-1` on mobile so text doesn't squish, added `shrink-0` to icon */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
                   {layout.amenities.map(({ icon: Icon, label }) => (
                     <div
                       key={label}
-                      className="flex items-center gap-2 p-3 bg-offwhite rounded-lg border border-gold/10"
+                      className="flex items-center gap-3 p-3.5 bg-offwhite rounded-lg border border-gold/10"
                     >
-                      <Icon className="w-4 h-4 text-gold" />
-                      <span className="text-sm">{label}</span>
+                      <Icon className="w-5 h-5 shrink-0 text-gold" />
+                      <span className="text-sm font-medium">{label}</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-4">
+                {/* FIX: Explicit grid columns to make sure buttons stack gracefully */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <a
                     href="https://wa.me/919443729991"
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-center gap-2 bg-[#25D366] text-white py-3 rounded-xl font-bold"
+                    className="flex items-center justify-center gap-2 bg-[#25D366] text-white py-3.5 rounded-xl font-bold text-lg hover:bg-[#20bd5a] transition"
                   >
-                    <MessageCircle className="w-4 h-4" />
+                    <MessageCircle className="w-5 h-5" />
                     WhatsApp
                   </a>
 
                   <a
                     href="tel:+919443729991"
-                    className="flex items-center justify-center gap-2 border border-navy text-navy py-3 rounded-xl font-bold hover:bg-navy hover:text-white transition"
+                    className="flex items-center justify-center gap-2 border-2 border-navy text-navy py-3.5 rounded-xl font-bold text-lg hover:bg-navy hover:text-white transition"
                   >
-                    <Phone className="w-4 h-4" />
+                    <Phone className="w-5 h-5" />
                     Call Now
                   </a>
                 </div>
@@ -350,64 +348,66 @@ const qrData = qrConfig[id ?? ""];
             </div>
 
             {/* Gallery Section */}
-            <div className="mt-16">
-              <h2 className="text-2xl font-bold text-navy mb-6 text-center">
+            <div className="mt-16 sm:mt-20">
+              <h2 className="text-2xl sm:text-3xl font-bold text-navy mb-6 text-center">
                 Project Gallery
               </h2>
 
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
                 {galleryImages.map((img, index) => (
                   <img
                     key={index}
                     src={img}
                     alt="Gallery"
                     onClick={() => setSelectedImage(index)}
-                    className="w-full h-60 object-cover rounded-xl shadow-md hover:scale-105 transition duration-300 cursor-pointer"
+                    
+                    className="w-full h-32 sm:h-40 md:h-60 object-cover rounded-xl shadow-md hover:scale-105 transition duration-300 cursor-pointer"
                   />
                 ))}
               </div>
             </div>
 
             {layout.layoutImage && (
-              <div className="mt-16">
-                <h2 className="text-2xl font-bold text-navy mb-6 text-center">
+              <div className="mt-16 sm:mt-20">
+                <h2 className="text-2xl sm:text-3xl font-bold text-navy mb-6 text-center">
                   Layout Map
                 </h2>
 
-                <div className="rounded-2xl overflow-hidden shadow-xl border border-gold/20">
+                <div className="rounded-2xl overflow-hidden shadow-xl border border-gold/20 bg-white">
                   <img
                     src={layout.layoutImage}
                     alt="Layout Plan"
-                    className="w-full h-auto object-cover"
+                    className="w-full h-auto object-contain p-2 md:p-0"
                   />
-                  
                 </div>
               </div>
             )}
+            
           </div>
         </div>
       </main>
 
+      {/* Lightbox for Gallery */}
       {selectedImage !== null && (
-        <div className="fixed inset-0 bg-black/90 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/95 flex items-center justify-center z-[100]">
           <button
             onClick={() => setSelectedImage(null)}
-            className="absolute top-6 right-8 text-white"
+            className="absolute top-6 right-6 text-white hover:text-gold transition"
           >
-            <X size={32} />
+            <X size={36} />
           </button>
 
-          <button onClick={prevImage} className="absolute left-6 text-white">
+          <button onClick={prevImage} className="absolute left-2 sm:left-6 text-white hover:text-gold transition">
             <ChevronLeft size={40} />
           </button>
 
           <img
             src={galleryImages[selectedImage]}
             alt="Full View"
-            className="max-h-[80%] max-w-[90%] rounded-xl"
+            className="max-h-[80vh] max-w-[90vw] object-contain rounded-xl"
           />
 
-          <button onClick={nextImage} className="absolute right-6 text-white">
+          <button onClick={nextImage} className="absolute right-2 sm:right-6 text-white hover:text-gold transition">
             <ChevronRight size={40} />
           </button>
         </div>
