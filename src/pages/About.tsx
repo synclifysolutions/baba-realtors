@@ -87,7 +87,7 @@ export default function AboutPage() {
 
                 <div className="mt-6">
                   <h3 className="text-2xl font-semibold tracking-wide">
-                    Mr. G . LOGESH DHARANI RAJA
+                    Mr. G. LOGESH DHARANI RAJA
                   </h3>
                   <p className="text-gold mt-1 uppercase tracking-widest text-sm">
                     Founder & Managing Director
