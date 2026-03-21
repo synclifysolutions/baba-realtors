@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { MapPin, Phone, Mail, Clock, Calendar, CheckCircle2 } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
+import { Helmet } from 'react-helmet-async';
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
@@ -18,6 +19,10 @@ export default function Contact() {
 
   return (
     <main className="pt-24 min-h-screen bg-offwhite">
+      <Helmet>
+        <title>DTCP Approved Plots in Ambattur | Baba Realtors</title>
+        <meta name="description" content="Looking for premium plots in Ambattur? Baba Realtors offers the best DTCP approved land and gated community layouts for your dream home or investment." />
+      </Helmet>
       
       {/* Header */}
       <section className="py-16 bg-navy blueprint-overlay relative overflow-hidden">

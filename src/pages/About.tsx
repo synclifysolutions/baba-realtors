@@ -3,6 +3,7 @@ import ScrollReveal from "@/components/ScrollReveal";
 import mdImage from "../assets/md.jpg";
 import babaLogo from "../assets/babalogo.png";
 import TrustSection from "@/components/TrustSection";
+import { Helmet } from 'react-helmet-async';
 
 export default function AboutPage() {
   const milestones = [
@@ -69,6 +70,10 @@ export default function AboutPage() {
 }, []);
   return (
     <main className="bg-white">
+      <Helmet>
+        <title>DTCP Approved Plots in Ambattur | Baba Realtors</title>
+        <meta name="description" content="Looking for premium plots in Ambattur? Baba Realtors offers the best DTCP approved land and gated community layouts for your dream home or investment." />
+      </Helmet>
       {/* ================= HERO SECTION ================= */}
       <section className="pt-40 pb-32 bg-navy blueprint-overlay relative overflow-hidden text-white">
         <div className="container mx-auto px-6 max-w-6xl relative z-10">

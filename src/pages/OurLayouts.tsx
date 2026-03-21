@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { MapPin, ArrowRight } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
+import { Helmet } from 'react-helmet-async';
 
 import kaanchiLogo from "@/assets/kaanchi-logo.png";
 import kaanchiModelCity from "@/assets/kaanchi-model-city.png";
@@ -59,6 +60,10 @@ export default function OurLayouts() {
 
   return (
     <main className="pt-24 min-h-screen bg-offwhite">
+      <Helmet>
+        <title>DTCP Approved Plots in Ambattur | Baba Realtors</title>
+        <meta name="description" content="Looking for premium plots in Ambattur? Baba Realtors offers the best DTCP approved land and gated community layouts for your dream home or investment." />
+      </Helmet>
 
       {/* Header with Blueprint Grid Background */}
       <section className="py-16 bg-navy blueprint-overlay relative overflow-hidden text-center">
