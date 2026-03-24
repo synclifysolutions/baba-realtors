@@ -174,12 +174,12 @@ export default function AboutPage() {
                 <div
                   ref={(el) => (circleRefs.current[index] = el)}
                   data-index={index}
-                  className={`w-28 h-28
-                    ${index % 2 === 0 ? "bg-navy" : "bg-gold"}
-                    text-white flex items-center justify-center
-                    text-xl font-bold rounded-full shadow-xl
-                    ${visible[index] ? "timeline-roll" : ""}
-                  `}
+                  className={`w-28 h-28 min-w-[7rem] min-h-[7rem] flex-shrink-0 aspect-square
+  ${index % 2 === 0 ? "bg-navy" : "bg-gold"}
+  text-white flex items-center justify-center
+  text-xl font-bold rounded-full shadow-xl
+  ${visible[index] ? "timeline-roll" : ""}
+`}
                 >
                   {item.year}
                 </div>
