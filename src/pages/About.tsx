@@ -116,11 +116,11 @@ export default function AboutPage() {
                     <span className="relative inline-block">
                       {/* Changed -top to bottom-full to strictly prevent overlap */}
                       <span className="absolute bottom-full mb-1 md:mb-4 left-1/2 -translate-x-1/2">
-                        <img
-                          src={babaLogo}
-                          alt="logo"
-                          className="w-14 md:w-[95px] max-w-none"
-                        />
+                       <img
+  src={babaLogo}
+  alt="logo"
+  className="w-20 md:w-32 max-w-none"
+/>
                       </span>
                       RS
                     </span>

@@ -53,6 +53,14 @@ const allLayouts = [
     status: "ongoing" as const,
     statusLabel: "Open",
   },
+  {
+    id: "saravanagardern",
+    name: "Saravana Gardern",
+    location: "Kodambakkam Village,Nemili-Arakkonam",
+    image: thadshinamurthy,
+    status: "ongoing" as const,
+    statusLabel: "Open",
+  },
 ];
 
 export default function OurLayouts() {

@@ -25,6 +25,8 @@ import {
   ChevronLeft,
   ChevronRight,
   X,
+  Play,
+  Download,
 } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 import kaanchiLogo from "@/assets/kaanchi-logo.png";
@@ -32,7 +34,7 @@ import kaanchiModelCity from "@/assets/kaanchi-model-city.png";
 import greenfield from "@/assets/green-field-logo.png";
 import kaanchisubamnagar from "@/assets/kaanchi-suban-nagar.png";
 import thadshinamurthy from "@/assets/Thadshinamurthy.png";
-
+import saravanagardern from "@/assets/saravana-gardern-layout.png";
 import govindhavadiLayout from "@/assets/govindhavadi-layout.png";
 import kaanchiKaviyaLayout from "@/assets/kaanchi-kaviya-garden-layout.jpg";
 import modelCityLayout from "@/assets/kaanchi-model-city-layout.jpg";
@@ -175,6 +177,30 @@ const layoutData: Record<string, LayoutInfo> = {
       { icon: Building2, label: "Approved Residential Community" },
     ],
   },
+
+  "saravanagardern": {
+    name: "Saravana Garden",
+    location: "Kodambakkam Village, Nemili–Arakkonam",
+    approval: "DTCP Approved",
+    status: "open",
+    statusLabel: "Open for Booking",
+    image: thadshinamurthy,
+    layoutImage: saravanagardern,
+    amenities: [
+      { icon: FileCheck, label: "DTCP & RERA Approved Layout" },
+      { icon: Shield, label: "Clear & Clean Title Deed" },
+      { icon: Map, label: "Just 1 km from Chennai–Bengaluru Express Highway" },
+      { icon: MapPin, label: "Prime Location – Near Nemili & Arakkonam" },
+      { icon: Hospital, label: "10 km from Nalandha Medical College Hospital" },
+      { icon: Plane, label: "6 km from Upcoming Airport" },
+      { icon: Landmark, label: "Near Rapidly Developing G Square Projects" },
+      { icon: GraduationCap, label: "Nearby Schools & Educational Institutions" },
+      { icon: Bus, label: "Easy Access to Bus, Rail & Transport Facilities" },
+      { icon: Home, label: "Surrounded by Residential Houses" },
+      { icon: TreePine, label: "Good Groundwater Facility" },
+      { icon: Building2, label: "Ideal for Immediate Construction" },
+    ],
+  },
 };
 
 const statusClass = {
@@ -183,10 +209,15 @@ const statusClass = {
   soldout: "bg-red-500 text-white",
 };
 
+// Helper: detect if a file path is a video by its extension
+const isVideo = (path: string) =>
+  /\.(mp4|MP4|webm|WEBM|mov|MOV|ogg|OGG)$/.test(path);
+
 export default function LayoutDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const layout = layoutData[id ?? ""] ?? layoutData["kaanchi-kaviya-garden"];
+
   const qrConfig: Record<string, { qr: string; mapUrl: string }> = {
     "kaanchi-kaviya-garden": {
       qr: kaviyaQR,
@@ -210,51 +241,67 @@ export default function LayoutDetail() {
     "Vettri-Green-Field": "Vettri-Green-Field",
     "kaanchi-subam-nagar": "Kaanchi-Subam-Nagar",
     "thadshinamurthynagar": "Guru-Thadshinamurthy-Nagar",
+    "saravanagardern": "Saravana-Garden",
   };
 
   const folderName = projectFolders[id ?? ""] ?? "Kaanchi-Kaviya-Gardern";
 
-  const images = import.meta.glob(
-    "/src/assets/gallery/*/*.{jpg,png,jpeg,JPG,PNG}",
+  // Updated glob pattern to include video extensions
+  const media = import.meta.glob(
+    "/src/assets/gallery/*/*.{jpg,png,jpeg,JPG,PNG,mp4,MP4,webm,WEBM,mov,MOV}",
     { eager: true }
   );
 
-  const galleryImages = Object.entries(images)
+  // Build gallery with both src and isVideo flag
+  const galleryMedia = Object.entries(media)
     .filter(([path]) => path.includes(`/gallery/${folderName}/`))
-    .map(([, module]) => (module as any).default);
+    .map(([path, module]) => ({
+      src: (module as any).default as string,
+      isVideo: isVideo(path),
+    }));
 
-  const [selectedImage, setSelectedImage] = useState<number | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  const nextImage = () => {
-    if (selectedImage !== null) {
-      setSelectedImage((selectedImage + 1) % galleryImages.length);
+  const nextMedia = () => {
+    if (selectedIndex !== null) {
+      setSelectedIndex((selectedIndex + 1) % galleryMedia.length);
     }
   };
 
-  const prevImage = () => {
-    if (selectedImage !== null) {
-      setSelectedImage(
-        (selectedImage - 1 + galleryImages.length) % galleryImages.length
+  const prevMedia = () => {
+    if (selectedIndex !== null) {
+      setSelectedIndex(
+        (selectedIndex - 1 + galleryMedia.length) % galleryMedia.length
       );
     }
+  };
+
+  const handleLayoutDownload = () => {
+    if (!layout.layoutImage) return;
+    const link = document.createElement("a");
+    link.href = layout.layoutImage;
+    const ext = layout.layoutImage.split(".").pop() ?? "jpg";
+    link.download = `${layout.name.replace(/\s+/g, "-")}-Layout-Map.${ext}`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   };
 
   return (
     <>
       <main className="pt-24 pb-16 bg-offwhite min-h-screen px-4 md:px-6">
         <div className="container mx-auto max-w-6xl">
-         <button
-  onClick={() => navigate(-1)}
-  className="inline-flex items-center gap-2 text-navy/60 hover:text-navy mb-6"
->
-  <ArrowLeft className="w-4 h-4" />
-  Back to Projects
-</button>
+          <button
+            onClick={() => navigate(-1)}
+            className="inline-flex items-center gap-2 text-navy/60 hover:text-navy mb-6"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Back to Projects
+          </button>
 
-          {/* FIX: Changed `p-8` to `p-4 sm:p-8` for more mobile screen space */}
           <div className="bg-white rounded-3xl shadow-sm border border-gold/10 p-4 sm:p-8">
             <div className="grid lg:grid-cols-2 gap-8 lg:gap-10">
-              
+
               <ScrollReveal>
                 <div className="relative rounded-2xl overflow-hidden border border-gray-100">
                   <span
@@ -262,8 +309,6 @@ export default function LayoutDetail() {
                   >
                     {layout.statusLabel}
                   </span>
-
-                  {/* FIX: Adjusted height for mobile so it's not a huge empty box */}
                   <img
                     src={layout.image}
                     alt={layout.name}
@@ -273,28 +318,22 @@ export default function LayoutDetail() {
               </ScrollReveal>
 
               <div>
-                {/* FIX: Removed duplicate div and ensured flex wraps well on mobile */}
                 <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-6 mb-8">
-                  {/* LEFT SIDE */}
                   <div>
-                    {/* FIX: Added `leading-tight` to prevent chopped text at the bottom */}
                     <h1 className="text-3xl sm:text-4xl font-bold text-navy leading-tight">
                       {layout.name}
                     </h1>
-
                     <p className="flex items-center gap-2 text-navy/70 mt-3 sm:mt-2 text-sm sm:text-base">
                       <MapPin className="w-5 h-5 shrink-0 text-gold" />
                       {layout.location}
                     </p>
                   </div>
 
-                  {/* RIGHT SIDE (QR Code) */}
                   {qrData && (
                     <div className="bg-white border border-gold/20 rounded-xl shadow-md p-4 text-center w-full md:w-fit flex flex-col items-center">
                       <p className="text-xs font-semibold text-navy mb-2">
                         Click for location
                       </p>
-
                       <a
                         href={qrData.mapUrl}
                         target="_blank"
@@ -311,7 +350,6 @@ export default function LayoutDetail() {
                   )}
                 </div>
 
-                {/* FIX: Changed to `grid-cols-1` on mobile so text doesn't squish, added `shrink-0` to icon */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
                   {layout.amenities.map(({ icon: Icon, label }) => (
                     <div
@@ -324,7 +362,6 @@ export default function LayoutDetail() {
                   ))}
                 </div>
 
-                {/* FIX: Explicit grid columns to make sure buttons stack gracefully */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <a
                     href="https://wa.me/919443729991"
@@ -335,7 +372,6 @@ export default function LayoutDetail() {
                     <MessageCircle className="w-5 h-5" />
                     WhatsApp
                   </a>
-
                   <a
                     href="tel:+919443729991"
                     className="flex items-center justify-center gap-2 border-2 border-navy text-navy py-3.5 rounded-xl font-bold text-lg hover:bg-navy hover:text-white transition"
@@ -347,32 +383,56 @@ export default function LayoutDetail() {
               </div>
             </div>
 
-            {/* Gallery Section */}
-            <div className="mt-16 sm:mt-20">
-              <h2 className="text-2xl sm:text-3xl font-bold text-navy mb-6 text-center">
-                Project Gallery
-              </h2>
+            {/* ── Gallery Section ── */}
+            {galleryMedia.length > 0 && (
+              <div className="mt-16 sm:mt-20">
+                <h2 className="text-2xl sm:text-3xl font-bold text-navy mb-6 text-center">
+                  Project Gallery
+                </h2>
 
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-                {galleryImages.map((img, index) => (
-                  <img
-                    key={index}
-                    src={img}
-                    alt="Gallery"
-                    onClick={() => setSelectedImage(index)}
-                    
-                    className="w-full h-32 sm:h-40 md:h-60 object-cover rounded-xl shadow-md hover:scale-105 transition duration-300 cursor-pointer"
-                  />
-                ))}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                  {galleryMedia.map((item, index) => (
+                    <div
+                      key={index}
+                      onClick={() => setSelectedIndex(index)}
+                      className="relative w-full h-32 sm:h-40 md:h-60 rounded-xl overflow-hidden shadow-md cursor-pointer group hover:scale-105 transition duration-300"
+                    >
+                      {item.isVideo ? (
+                        <>
+                          {/* Video thumbnail preview — silent, no controls */}
+                          <video
+                            src={item.src}
+                            className="w-full h-full object-cover"
+                            muted
+                            playsInline
+                            preload="metadata"
+                          />
+                          {/* Play button overlay */}
+                          <div className="absolute inset-0 flex items-center justify-center bg-black/30 group-hover:bg-black/50 transition">
+                            <div className="bg-white/90 rounded-full p-2 shadow-lg">
+                              <Play className="w-6 h-6 text-navy fill-navy" />
+                            </div>
+                          </div>
+                        </>
+                      ) : (
+                        <img
+                          src={item.src}
+                          alt={`Gallery ${index + 1}`}
+                          className="w-full h-full object-cover"
+                        />
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
+            {/* ── Layout Map ── */}
             {layout.layoutImage && (
               <div className="mt-16 sm:mt-20">
                 <h2 className="text-2xl sm:text-3xl font-bold text-navy mb-6 text-center">
                   Layout Map
                 </h2>
-
                 <div className="rounded-2xl overflow-hidden shadow-xl border border-gold/20 bg-white">
                   <img
                     src={layout.layoutImage}
@@ -380,36 +440,82 @@ export default function LayoutDetail() {
                     className="w-full h-auto object-contain p-2 md:p-0"
                   />
                 </div>
+
+                {/* ── Download Button ── */}
+                <div className="flex justify-center mt-6">
+                  <button
+                    onClick={handleLayoutDownload}
+                    className="
+                      inline-flex items-center gap-2.5
+                      bg-navy text-white
+                      px-8 py-3.5
+                      rounded-xl
+                      font-bold text-base
+                      border-2 border-navy
+                      shadow-md
+                      transition-all duration-200
+                      hover:bg-white hover:text-navy hover:shadow-lg hover:scale-105
+                      active:scale-95
+                    "
+                  >
+                    <Download className="w-5 h-5" />
+                    Download Layout Map
+                  </button>
+                </div>
               </div>
             )}
-            
           </div>
         </div>
       </main>
 
-      {/* Lightbox for Gallery */}
-      {selectedImage !== null && (
+      {/* ── Lightbox ── */}
+      {selectedIndex !== null && (
         <div className="fixed inset-0 bg-black/95 flex items-center justify-center z-[100]">
+          {/* Close button */}
           <button
-            onClick={() => setSelectedImage(null)}
-            className="absolute top-6 right-6 text-white hover:text-gold transition"
+            onClick={() => setSelectedIndex(null)}
+            className="absolute top-6 right-6 text-white hover:text-gold transition z-10"
           >
             <X size={36} />
           </button>
 
-          <button onClick={prevImage} className="absolute left-2 sm:left-6 text-white hover:text-gold transition">
+          {/* Previous */}
+          <button
+            onClick={prevMedia}
+            className="absolute left-2 sm:left-6 text-white hover:text-gold transition z-10"
+          >
             <ChevronLeft size={40} />
           </button>
 
-          <img
-            src={galleryImages[selectedImage]}
-            alt="Full View"
-            className="max-h-[80vh] max-w-[90vw] object-contain rounded-xl"
-          />
+          {/* Active media */}
+          {galleryMedia[selectedIndex].isVideo ? (
+            <video
+              key={selectedIndex} // key forces remount so new video src loads properly
+              src={galleryMedia[selectedIndex].src}
+              controls
+              autoPlay
+              className="max-h-[80vh] max-w-[90vw] rounded-xl outline-none"
+            />
+          ) : (
+            <img
+              src={galleryMedia[selectedIndex].src}
+              alt="Full View"
+              className="max-h-[80vh] max-w-[90vw] object-contain rounded-xl"
+            />
+          )}
 
-          <button onClick={nextImage} className="absolute right-2 sm:right-6 text-white hover:text-gold transition">
+          {/* Next */}
+          <button
+            onClick={nextMedia}
+            className="absolute right-2 sm:right-6 text-white hover:text-gold transition z-10"
+          >
             <ChevronRight size={40} />
           </button>
+
+          {/* Counter */}
+          <p className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/60 text-sm">
+            {selectedIndex + 1} / {galleryMedia.length}
+          </p>
         </div>
       )}
     </>

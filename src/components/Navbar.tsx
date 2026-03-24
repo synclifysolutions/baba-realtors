@@ -18,22 +18,18 @@ export default function Navbar() {
 
   const isHome = location.pathname === "/";
 
-  // Animate ONLY on first load / refresh
   useEffect(() => {
     setAnimateLogo(true);
   }, []);
 
-  // Only handle background change on scroll
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 40);
     };
-
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close mobile menu when route changes
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname]);
@@ -51,26 +47,24 @@ export default function Navbar() {
 
           {/* LOGO */}
           <Link to="/" className="flex items-center gap-3 group">
-            <div className="relative bg-white px-3 py-2 rounded-md shadow-md flex items-center justify-center overflow-hidden">
+            <div className="relative bg-white rounded-md shadow-md flex items-center justify-center w-24 h-24 overflow-hidden">
+  {animateLogo && (
+    <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+      <div className="logo-fragment fragment-1" />
+      <div className="logo-fragment fragment-2" />
+      <div className="logo-fragment fragment-3" />
+      <div className="logo-fragment fragment-4" />
+    </div>
+  )}
 
-              {animateLogo && (
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <div className="logo-fragment fragment-1" />
-                  <div className="logo-fragment fragment-2" />
-                  <div className="logo-fragment fragment-3" />
-                  <div className="logo-fragment fragment-4" />
-                </div>
-              )}
-
-              <img
-                src={babaLogo}
-                alt="Baba Realtors Logo"
-                className={`h-14 w-auto object-contain relative z-10 scale-[1.5] transition-transform duration-700 ${
-                  animateLogo ? "logo-main-animate" : ""
-                }`}
-              />
-            </div>
-
+  <img
+    src={babaLogo}
+    alt="Baba Realtors Logo"
+    className={`w-full h-full object-contain z-10 transition-transform duration-700 ${
+      animateLogo ? "logo-main-animate" : ""
+    }`}
+  />
+</div>
             <div className="flex flex-col items-center leading-none">
               <span className="text-offwhite text-xl font-light tracking-[0.3em]">
                 BABA
@@ -128,7 +122,7 @@ export default function Navbar() {
 
         </div>
 
-        {/* ✅ MOBILE MENU */}
+        {/* MOBILE MENU */}
         <div
           className={`md:hidden overflow-hidden transition-all duration-500 ${
             menuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"

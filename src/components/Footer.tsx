@@ -51,12 +51,12 @@ export default function Footer() {
           <div className="lg:col-span-1 text-center">
             <div className="mb-6 flex justify-center">
               <div className="bg-white rounded-md px-5 py-4 shadow-md inline-flex items-center justify-center">
-                <img
-                  src={babaLogo}
-                  alt="Baba Realtors Logo"
-                  className="h-24 w-auto object-contain"
-                />
-              </div>
+  <img
+    src={babaLogo}
+    alt="Baba Realtors Logo"
+    className="h-32 w-auto object-contain"
+  />
+</div>
             </div>
 
             <p className="text-offwhite/60 text-sm font-body leading-relaxed mb-6 max-w-xs mx-auto">
