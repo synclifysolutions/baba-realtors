@@ -9,7 +9,7 @@ import kaanchiModelCity from "@/assets/kaanchi-model-city.png";
 import greenfield from "@/assets/green-field-logo.png";
 import kaanchisubamnagar from "@/assets/kaanchi-suban-nagar.png";
 import thadshinamurthy from "@/assets/Thadshinamurthy.png";
-
+import saravanagardern from "@/assets/saravana-garden.png";
 type Status = "all" | "ongoing" | "completed" | "limited";
 
 const allLayouts = [
@@ -57,7 +57,7 @@ const allLayouts = [
     id: "saravanagardern",
     name: "Saravana Gardern",
     location: "Kodambakkam Village,Nemili-Arakkonam",
-    image: thadshinamurthy,
+    image: saravanagardern,
     status: "ongoing" as const,
     statusLabel: "Open",
   },

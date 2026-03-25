@@ -43,7 +43,7 @@ import subamNagarLayout from "@/assets/kaanchi-subam-nagar-layout.jpg";
 import kaviyaQR from "@/assets/qr/kaviya-qr.png";
 import modelCityQR from "@/assets/qr/modelcity-qr.png";
 import vettriQR from "@/assets/qr/vettri-qr.png";
-
+import saravanagardernlogo from "@/assets/saravana-garden.png";
 import type { LucideIcon } from "lucide-react";
 
 interface LayoutInfo {
@@ -184,7 +184,7 @@ const layoutData: Record<string, LayoutInfo> = {
     approval: "DTCP Approved",
     status: "open",
     statusLabel: "Open for Booking",
-    image: thadshinamurthy,
+    image: saravanagardernlogo,
     layoutImage: saravanagardern,
     amenities: [
       { icon: FileCheck, label: "DTCP & RERA Approved Layout" },
